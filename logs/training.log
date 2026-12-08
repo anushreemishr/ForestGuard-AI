@@ -1,0 +1,126 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796576357.603350    4146 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796576358.566894    4146 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[EfficientNetB0] train=2530 val=506 test=507 class_weight={0: 1.2234042553191489, 1: 0.8455882352941176}
+/usr/local/lib/python3.13/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/8
+80/80 - 47s - 587ms/step - accuracy: 0.9348 - loss: 0.2509 - precision: 0.9625 - recall: 0.9258 - val_accuracy: 0.9723 - val_loss: 0.1406 - val_precision: 0.9965 - val_recall: 0.9565
+Epoch 2/8
+80/80 - 38s - 475ms/step - accuracy: 0.9802 - loss: 0.0911 - precision: 0.9925 - recall: 0.9739 - val_accuracy: 0.9842 - val_loss: 0.0911 - val_precision: 1.0000 - val_recall: 0.9732
+Epoch 3/8
+80/80 - 37s - 457ms/step - accuracy: 0.9881 - loss: 0.0617 - precision: 0.9953 - recall: 0.9846 - val_accuracy: 0.9881 - val_loss: 0.0682 - val_precision: 1.0000 - val_recall: 0.9799
+Epoch 4/8
+80/80 - 34s - 423ms/step - accuracy: 0.9893 - loss: 0.0478 - precision: 0.9939 - recall: 0.9880 - val_accuracy: 0.9881 - val_loss: 0.0596 - val_precision: 1.0000 - val_recall: 0.9799
+Epoch 5/8
+80/80 - 44s - 546ms/step - accuracy: 0.9925 - loss: 0.0406 - precision: 0.9986 - recall: 0.9886 - val_accuracy: 0.9901 - val_loss: 0.0493 - val_precision: 1.0000 - val_recall: 0.9833
+Epoch 6/8
+80/80 - 35s - 435ms/step - accuracy: 0.9913 - loss: 0.0345 - precision: 0.9973 - recall: 0.9880 - val_accuracy: 0.9901 - val_loss: 0.0449 - val_precision: 1.0000 - val_recall: 0.9833
+Epoch 7/8
+80/80 - 37s - 463ms/step - accuracy: 0.9917 - loss: 0.0332 - precision: 0.9960 - recall: 0.9900 - val_accuracy: 0.9921 - val_loss: 0.0401 - val_precision: 1.0000 - val_recall: 0.9866
+Epoch 8/8
+80/80 - 38s - 470ms/step - accuracy: 0.9917 - loss: 0.0304 - precision: 0.9960 - recall: 0.9900 - val_accuracy: 0.9921 - val_loss: 0.0400 - val_precision: 1.0000 - val_recall: 0.9866
+Epoch 1/6
+80/80 - 55s - 691ms/step - accuracy: 0.9925 - loss: 0.0270 - precision: 0.9961 - recall: 0.9911 - val_accuracy: 0.9921 - val_loss: 0.0343 - val_precision: 1.0000 - val_recall: 0.9866
+Epoch 2/6
+80/80 - 43s - 532ms/step - accuracy: 0.9953 - loss: 0.0197 - precision: 0.9967 - recall: 0.9953 - val_accuracy: 0.9921 - val_loss: 0.0315 - val_precision: 1.0000 - val_recall: 0.9866
+Epoch 3/6
+80/80 - 42s - 521ms/step - accuracy: 0.9968 - loss: 0.0149 - precision: 0.9980 - recall: 0.9967 - val_accuracy: 0.9921 - val_loss: 0.0305 - val_precision: 1.0000 - val_recall: 0.9866
+Epoch 4/6
+80/80 - 43s - 542ms/step - accuracy: 0.9929 - loss: 0.0160 - precision: 0.9953 - recall: 0.9926 - val_accuracy: 0.9921 - val_loss: 0.0291 - val_precision: 1.0000 - val_recall: 0.9866
+Epoch 5/6
+80/80 - 43s - 542ms/step - accuracy: 0.9972 - loss: 0.0114 - precision: 0.9993 - recall: 0.9960 - val_accuracy: 0.9921 - val_loss: 0.0280 - val_precision: 1.0000 - val_recall: 0.9866
+Epoch 6/6
+80/80 - 48s - 597ms/step - accuracy: 0.9976 - loss: 0.0127 - precision: 0.9987 - recall: 0.9973 - val_accuracy: 0.9921 - val_loss: 0.0296 - val_precision: 1.0000 - val_recall: 0.9866
+[EfficientNetB0] done in 9.7 min | val acc 0.9921 | TEST acc 0.9961 f1 0.9967 recall 0.9967
+[ResNet50] train=2530 val=506 test=507 class_weight={0: 1.2234042553191489, 1: 0.8455882352941176}
+/usr/local/lib/python3.13/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/8
+80/80 - 94s - 1s/step - accuracy: 0.9502 - loss: 0.1437 - precision: 0.9610 - recall: 0.9545 - val_accuracy: 0.9901 - val_loss: 0.0493 - val_precision: 0.9933 - val_recall: 0.9900
+Epoch 2/8
+80/80 - 94s - 1s/step - accuracy: 0.9897 - loss: 0.0390 - precision: 0.9946 - recall: 0.9880 - val_accuracy: 0.9881 - val_loss: 0.0371 - val_precision: 0.9900 - val_recall: 0.9900
+Epoch 3/8
+80/80 - 88s - 1s/step - accuracy: 0.9953 - loss: 0.0288 - precision: 0.9980 - recall: 0.9940 - val_accuracy: 0.9881 - val_loss: 0.0325 - val_precision: 0.9900 - val_recall: 0.9900
+Epoch 4/8
+80/80 - 86s - 1s/step - accuracy: 0.9941 - loss: 0.0215 - precision: 0.9980 - recall: 0.9920 - val_accuracy: 0.9921 - val_loss: 0.0298 - val_precision: 0.9966 - val_recall: 0.9900
+Epoch 5/8
+80/80 - 72s - 900ms/step - accuracy: 0.9957 - loss: 0.0176 - precision: 0.9973 - recall: 0.9953 - val_accuracy: 0.9921 - val_loss: 0.0292 - val_precision: 0.9966 - val_recall: 0.9900
+Epoch 6/8
+80/80 - 89s - 1s/step - accuracy: 0.9953 - loss: 0.0158 - precision: 0.9973 - recall: 0.9947 - val_accuracy: 0.9881 - val_loss: 0.0286 - val_precision: 0.9900 - val_recall: 0.9900
+Epoch 7/8
+80/80 - 90s - 1s/step - accuracy: 0.9964 - loss: 0.0143 - precision: 0.9980 - recall: 0.9960 - val_accuracy: 0.9921 - val_loss: 0.0298 - val_precision: 0.9966 - val_recall: 0.9900
+Epoch 8/8
+80/80 - 137s - 2s/step - accuracy: 0.9972 - loss: 0.0111 - precision: 0.9993 - recall: 0.9960 - val_accuracy: 0.9921 - val_loss: 0.0289 - val_precision: 0.9966 - val_recall: 0.9900
+Epoch 1/6
+80/80 - 106s - 1s/step - accuracy: 0.9953 - loss: 0.0168 - precision: 0.9961 - recall: 0.9950 - val_accuracy: 0.9921 - val_loss: 0.0165 - val_precision: 0.9966 - val_recall: 0.9900
+Epoch 2/6
+80/80 - 103s - 1s/step - accuracy: 0.9984 - loss: 0.0063 - precision: 0.9987 - recall: 0.9987 - val_accuracy: 0.9901 - val_loss: 0.0205 - val_precision: 0.9933 - val_recall: 0.9900
+Epoch 3/6
+80/80 - 98s - 1s/step - accuracy: 0.9976 - loss: 0.0058 - precision: 0.9987 - recall: 0.9973 - val_accuracy: 0.9921 - val_loss: 0.0240 - val_precision: 0.9966 - val_recall: 0.9900
+[ResNet50] done in 17.6 min | val acc 0.9921 | TEST acc 0.9980 f1 0.9983 recall 1.0000
+[MobileNetV3Large] train=2530 val=506 test=507 class_weight={0: 1.2234042553191489, 1: 0.8455882352941176}
+/usr/local/lib/python3.13/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/8
+80/80 - 26s - 327ms/step - accuracy: 0.9281 - loss: 0.2288 - precision: 0.9563 - recall: 0.9205 - val_accuracy: 0.9862 - val_loss: 0.0812 - val_precision: 0.9966 - val_recall: 0.9799
+Epoch 2/8
+80/80 - 20s - 251ms/step - accuracy: 0.9838 - loss: 0.0741 - precision: 0.9906 - recall: 0.9820 - val_accuracy: 0.9921 - val_loss: 0.0485 - val_precision: 0.9966 - val_recall: 0.9900
+Epoch 3/8
+80/80 - 19s - 243ms/step - accuracy: 0.9874 - loss: 0.0514 - precision: 0.9939 - recall: 0.9846 - val_accuracy: 0.9921 - val_loss: 0.0374 - val_precision: 0.9966 - val_recall: 0.9900
+Epoch 4/8
+80/80 - 21s - 258ms/step - accuracy: 0.9925 - loss: 0.0398 - precision: 0.9966 - recall: 0.9906 - val_accuracy: 0.9921 - val_loss: 0.0307 - val_precision: 0.9966 - val_recall: 0.9900
+Epoch 5/8
+80/80 - 19s - 232ms/step - accuracy: 0.9909 - loss: 0.0376 - precision: 0.9940 - recall: 0.9906 - val_accuracy: 0.9941 - val_loss: 0.0263 - val_precision: 0.9966 - val_recall: 0.9933
+Epoch 6/8
+80/80 - 19s - 240ms/step - accuracy: 0.9925 - loss: 0.0330 - precision: 0.9953 - recall: 0.9920 - val_accuracy: 0.9941 - val_loss: 0.0245 - val_precision: 0.9966 - val_recall: 0.9933
+Epoch 7/8
+80/80 - 21s - 264ms/step - accuracy: 0.9953 - loss: 0.0252 - precision: 0.9987 - recall: 0.9933 - val_accuracy: 0.9941 - val_loss: 0.0237 - val_precision: 0.9966 - val_recall: 0.9933
+Epoch 8/8
+80/80 - 19s - 244ms/step - accuracy: 0.9941 - loss: 0.0272 - precision: 0.9973 - recall: 0.9926 - val_accuracy: 0.9941 - val_loss: 0.0215 - val_precision: 0.9966 - val_recall: 0.9933
+Epoch 1/6
+80/80 - 30s - 375ms/step - accuracy: 0.9933 - loss: 0.0228 - precision: 0.9955 - recall: 0.9933 - val_accuracy: 0.9941 - val_loss: 0.0167 - val_precision: 0.9966 - val_recall: 0.9933
+Epoch 2/6
+80/80 - 25s - 315ms/step - accuracy: 0.9957 - loss: 0.0136 - precision: 0.9973 - recall: 0.9953 - val_accuracy: 0.9941 - val_loss: 0.0142 - val_precision: 0.9966 - val_recall: 0.9933
+Epoch 3/6
+80/80 - 25s - 310ms/step - accuracy: 0.9941 - loss: 0.0210 - precision: 0.9953 - recall: 0.9947 - val_accuracy: 0.9941 - val_loss: 0.0131 - val_precision: 0.9966 - val_recall: 0.9933
+Epoch 4/6
+80/80 - 24s - 296ms/step - accuracy: 0.9980 - loss: 0.0102 - precision: 0.9993 - recall: 0.9973 - val_accuracy: 0.9960 - val_loss: 0.0119 - val_precision: 0.9967 - val_recall: 0.9967
+Epoch 5/6
+80/80 - 26s - 330ms/step - accuracy: 0.9964 - loss: 0.0112 - precision: 0.9973 - recall: 0.9967 - val_accuracy: 0.9960 - val_loss: 0.0101 - val_precision: 0.9967 - val_recall: 0.9967
+Epoch 6/6
+80/80 - 24s - 303ms/step - accuracy: 0.9988 - loss: 0.0061 - precision: 1.0000 - recall: 0.9980 - val_accuracy: 0.9941 - val_loss: 0.0107 - val_precision: 0.9933 - val_recall: 0.9967
+[MobileNetV3Large] done in 5.3 min | val acc 0.9960 | TEST acc 0.9980 f1 0.9983 recall 1.0000
+[DenseNet121] train=2530 val=506 test=507 class_weight={0: 1.2234042553191489, 1: 0.8455882352941176}
+/usr/local/lib/python3.13/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/8
+80/80 - 86s - 1s/step - accuracy: 0.8455 - loss: 0.3649 - precision: 0.8910 - recall: 0.8416 - val_accuracy: 0.9644 - val_loss: 0.1619 - val_precision: 0.9965 - val_recall: 0.9431
+Epoch 2/8
+80/80 - 73s - 914ms/step - accuracy: 0.9684 - loss: 0.1233 - precision: 0.9910 - recall: 0.9552 - val_accuracy: 0.9763 - val_loss: 0.1063 - val_precision: 1.0000 - val_recall: 0.9599
+Epoch 3/8
+80/80 - 67s - 839ms/step - accuracy: 0.9791 - loss: 0.0861 - precision: 0.9945 - recall: 0.9699 - val_accuracy: 0.9783 - val_loss: 0.0766 - val_precision: 0.9966 - val_recall: 0.9666
+Epoch 4/8
+80/80 - 83s - 1s/step - accuracy: 0.9854 - loss: 0.0654 - precision: 0.9939 - recall: 0.9813 - val_accuracy: 0.9802 - val_loss: 0.0665 - val_precision: 0.9966 - val_recall: 0.9699
+Epoch 5/8
+80/80 - 77s - 969ms/step - accuracy: 0.9822 - loss: 0.0567 - precision: 0.9945 - recall: 0.9753 - val_accuracy: 0.9842 - val_loss: 0.0548 - val_precision: 0.9932 - val_recall: 0.9799
+Epoch 6/8
+80/80 - 73s - 906ms/step - accuracy: 0.9870 - loss: 0.0514 - precision: 0.9939 - recall: 0.9840 - val_accuracy: 0.9783 - val_loss: 0.0548 - val_precision: 0.9932 - val_recall: 0.9699
+Epoch 7/8
+80/80 - 88s - 1s/step - accuracy: 0.9889 - loss: 0.0444 - precision: 0.9966 - recall: 0.9846 - val_accuracy: 0.9802 - val_loss: 0.0531 - val_precision: 0.9966 - val_recall: 0.9699
+Epoch 8/8
+80/80 - 75s - 933ms/step - accuracy: 0.9897 - loss: 0.0385 - precision: 0.9946 - recall: 0.9880 - val_accuracy: 0.9822 - val_loss: 0.0481 - val_precision: 0.9932 - val_recall: 0.9766
+Epoch 1/6
+80/80 - 93s - 1s/step - accuracy: 0.9889 - loss: 0.0371 - precision: 0.9949 - recall: 0.9844 - val_accuracy: 0.9842 - val_loss: 0.0417 - val_precision: 0.9932 - val_recall: 0.9799
+Epoch 2/6
+80/80 - 86s - 1s/step - accuracy: 0.9909 - loss: 0.0315 - precision: 0.9986 - recall: 0.9860 - val_accuracy: 0.9881 - val_loss: 0.0395 - val_precision: 0.9966 - val_recall: 0.9833
+Epoch 3/6
+80/80 - 85s - 1s/step - accuracy: 0.9929 - loss: 0.0272 - precision: 0.9966 - recall: 0.9913 - val_accuracy: 0.9862 - val_loss: 0.0396 - val_precision: 0.9966 - val_recall: 0.9799
+Epoch 4/6
+80/80 - 79s - 986ms/step - accuracy: 0.9933 - loss: 0.0244 - precision: 0.9980 - recall: 0.9906 - val_accuracy: 0.9862 - val_loss: 0.0381 - val_precision: 0.9966 - val_recall: 0.9799
+Epoch 5/6
+80/80 - 77s - 959ms/step - accuracy: 0.9925 - loss: 0.0247 - precision: 0.9960 - recall: 0.9913 - val_accuracy: 0.9862 - val_loss: 0.0365 - val_precision: 0.9966 - val_recall: 0.9799
+Epoch 6/6
+80/80 - 84s - 1s/step - accuracy: 0.9929 - loss: 0.0230 - precision: 0.9966 - recall: 0.9913 - val_accuracy: 0.9862 - val_loss: 0.0356 - val_precision: 0.9966 - val_recall: 0.9799
+[DenseNet121] done in 18.8 min | val acc 0.9862 | TEST acc 0.9961 f1 0.9967 recall 0.9967

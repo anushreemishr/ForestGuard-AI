@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+# raw / processed datasets are large: re-create them with scripts/download_data.py
+data/raw/
+data/processed/images/
+.DS_Store
+
+# large dataset archives: re-download with scripts/download_data.py and data/downloads/get_ds.ps1
+data/downloads/*
+!data/downloads/get_ds.ps1
+# DSX challenge set and Commons photos are re-created by their scripts
+
+# user's own check photos (unknown licence, not redistributed)
+assets/user_checks/
+

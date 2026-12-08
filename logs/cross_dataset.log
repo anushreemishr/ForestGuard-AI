@@ -1,0 +1,35 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796579768.592569    7647 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796579769.896115    7647 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+/usr/local/lib/python3.13/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/6
+43/43 - 35s - 803ms/step - accuracy: 0.9086 - loss: 0.3409 - val_accuracy: 0.9742 - val_loss: 0.1968
+Epoch 2/6
+43/43 - 21s - 479ms/step - accuracy: 0.9823 - loss: 0.1345 - val_accuracy: 0.9815 - val_loss: 0.1243
+Epoch 3/6
+43/43 - 19s - 450ms/step - accuracy: 0.9860 - loss: 0.0906 - val_accuracy: 0.9779 - val_loss: 0.0966
+Epoch 4/6
+43/43 - 17s - 400ms/step - accuracy: 0.9889 - loss: 0.0670 - val_accuracy: 0.9779 - val_loss: 0.0840
+Epoch 5/6
+43/43 - 18s - 415ms/step - accuracy: 0.9912 - loss: 0.0559 - val_accuracy: 0.9779 - val_loss: 0.0758
+Epoch 6/6
+43/43 - 18s - 421ms/step - accuracy: 0.9897 - loss: 0.0514 - val_accuracy: 0.9779 - val_loss: 0.0710
+train DeepFire: same-dataset test acc 0.9853 | UAVs-FFDB acc 0.8862
+/usr/local/lib/python3.13/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/6
+37/37 - 24s - 651ms/step - accuracy: 0.9676 - loss: 0.2571 - val_accuracy: 1.0000 - val_loss: 0.0973
+Epoch 2/6
+37/37 - 16s - 426ms/step - accuracy: 0.9957 - loss: 0.0694 - val_accuracy: 1.0000 - val_loss: 0.0444
+Epoch 3/6
+37/37 - 16s - 428ms/step - accuracy: 0.9957 - loss: 0.0393 - val_accuracy: 1.0000 - val_loss: 0.0294
+Epoch 4/6
+37/37 - 14s - 371ms/step - accuracy: 0.9974 - loss: 0.0298 - val_accuracy: 1.0000 - val_loss: 0.0218
+Epoch 5/6
+37/37 - 16s - 439ms/step - accuracy: 0.9966 - loss: 0.0230 - val_accuracy: 1.0000 - val_loss: 0.0171
+Epoch 6/6
+37/37 - 14s - 383ms/step - accuracy: 0.9974 - loss: 0.0220 - val_accuracy: 1.0000 - val_loss: 0.0147
+train UAVs-FFDB: same-dataset test acc 1.0000 | DeepFire acc 0.7147
+saved /home/user/ForestGuard-AI/outputs/evaluation/cross_dataset_results.json
