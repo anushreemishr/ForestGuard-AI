@@ -1,13 +1,19 @@
 [theme]
-base = "dark"
-primaryColor = "#4caf50"
-backgroundColor = "#0f1a14"
-secondaryBackgroundColor = "#16261d"
-textColor = "#e6efe8"
-font = "sans serif"
+base = "light"
+primaryColor = "#b0431d"
+backgroundColor = "#d9ded5"
+secondaryBackgroundColor = "#eaede6"
+textColor = "#1c2a24"
+borderColor = "#bcc4b6"
+baseRadius = "8px"
+font = "'Public Sans':https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap"
+headingFont = "'Bricolage Grotesque':https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&display=swap"
 
 [server]
 maxUploadSize = 20
 
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

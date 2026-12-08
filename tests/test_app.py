@@ -4,7 +4,7 @@ from streamlit.testing.v1 import AppTest
 
 from src import config as C
 
-PAGES = ["🏠 Home", "🔥 Fire Detection", "🌡️ Environmental Risk", "📊 Model Performance", "ℹ️ About the Project"]
+PAGES = ["Overview", "Detect fire", "Weather risk", "Performance", "About"]
 
 
 def _app():
@@ -22,22 +22,21 @@ def test_app_starts():
 @pytest.mark.parametrize("page", PAGES)
 def test_navigation(page):
     at = _app()
-    at.sidebar.radio[0].set_value(page).run()
+    at.radio[0].set_value(page).run()
     assert not at.exception
 
 
 def test_detection_with_sample_image():
     at = _app()
-    at.sidebar.radio[0].set_value("🔥 Fire Detection").run()
-    at.selectbox[0].set_value("test_deepfire_fire_1.jpg").run()
-    at.button[0].click().run()
+    at.radio[0].set_value("Detect fire").run()
+    at.button(key="thumb_0").click().run()
     assert not at.exception
     assert any(("Fire" in m.value and "Confidence" in m.value) for m in at.markdown)
 
 
 def test_risk_assessment_flow():
     at = _app()
-    at.sidebar.radio[0].set_value("🌡️ Environmental Risk").run()
+    at.radio[0].set_value("Weather risk").run()
     at.button[0].click().run()     # form submit with default values
     assert not at.exception
     assert any("risk" in m.value and "Probability" in m.value for m in at.markdown)
@@ -45,7 +44,7 @@ def test_risk_assessment_flow():
 
 def test_risk_invalid_input_shows_error():
     at = _app()
-    at.sidebar.radio[0].set_value("🌡️ Environmental Risk").run()
+    at.radio[0].set_value("Weather risk").run()
     at.number_input[1].set_value(150.0)   # relative humidity cannot exceed 100 %
     at.button[0].click().run()
     assert not at.exception

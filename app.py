@@ -4,43 +4,25 @@ Run:  streamlit run app.py
 """
 from __future__ import annotations
 
+import io
 import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import streamlit as st
+from PIL import Image
 
 from src import config as C
+from src import ui
+from src.ui import metric_card
 
 st.set_page_config(page_title="ForestGuard AI", page_icon="🌲", layout="wide")
 
 OUT = C.OUTPUTS_DIR
 SAMPLES_DIR = C.ROOT / "assets" / "samples"
 
-# --------------------------------------------------------------------------- style
-st.markdown("""
-<style>
-.block-container {padding-top: 1.6rem; max-width: 1250px;}
-.hero {background: linear-gradient(120deg, #1b4332 0%, #2d6a4f 55%, #40916c 100%);
-       border-radius: 16px; padding: 28px 32px; margin-bottom: 18px; color: #f1faee;}
-.hero h1 {margin: 0; font-size: 2.3rem; letter-spacing: .5px;}
-.hero p {margin: 6px 0 0 0; font-size: 1.08rem; opacity: .92;}
-.card {background: #16261d; border: 1px solid #24402f; border-radius: 14px; padding: 18px 20px; height: 100%;}
-.card h4 {margin-top: 0; color: #95d5b2;}
-.metric {background: #16261d; border: 1px solid #24402f; border-radius: 14px; padding: 14px 18px;}
-.metric .v {font-size: 1.7rem; font-weight: 700; color: #b7e4c7;}
-.metric .l {font-size: .85rem; opacity: .8;}
-.result-fire {background: #4a1410; border: 2px solid #e85d04; border-radius: 14px; padding: 18px 22px;}
-.result-safe {background: #12321f; border: 2px solid #52b788; border-radius: 14px; padding: 18px 22px;}
-.result-fire h2, .result-safe h2 {margin: 0 0 6px 0;}
-.risk-Low {background:#12321f; border:2px solid #52b788;}
-.risk-Moderate {background:#3d3110; border:2px solid #f4a261;}
-.risk-High {background:#4a1410; border:2px solid #e85d04;}
-.risk-box {border-radius: 14px; padding: 18px 22px;}
-.note {font-size: .86rem; opacity: .8;}
-</style>
-""", unsafe_allow_html=True)
+ui.inject_css()
 
 
 # --------------------------------------------------------------------------- helpers
@@ -58,9 +40,13 @@ def get_fire_model():
     return load_model_and_config()
 
 
-def metric_card(col, value, label):
-    col.markdown(f'<div class="metric"><div class="v">{value}</div><div class="l">{label}</div></div>',
-                 unsafe_allow_html=True)
+@st.cache_data(show_spinner=False, max_entries=32)
+def analyse(source: bytes):
+    from src.fire_detection import load_image
+    from src.gradcam import explain
+    img = load_image(source)
+    pred, _, overlay = explain(img, *get_fire_model())
+    return img, pred, overlay
 
 
 def show_image(path: Path, caption: str | None = None):
@@ -74,127 +60,103 @@ model_cfg = read_json(C.MODELS_DIR / "model_config.json")
 risk_res = read_json(OUT / "environmental" / "risk_model_results.json")
 data_sum = read_json(OUT / "dataset_analysis" / "dataset_summary.json")
 
-# --------------------------------------------------------------------------- sidebar
-with st.sidebar:
-    st.markdown("## 🌲 ForestGuard AI")
-    st.caption("Intelligent Forest Fire Detection and Environmental Risk Assessment")
-    page = st.radio("Navigation", ["🏠 Home", "🔥 Fire Detection", "🌡️ Environmental Risk",
-                                   "📊 Model Performance", "ℹ️ About the Project"],
-                    label_visibility="collapsed")
-    st.divider()
-    if model_cfg:
-        st.markdown(f"**Image model:** {model_cfg['architecture']}")
-        st.markdown(f"**Test accuracy:** {model_cfg['test_metrics']['accuracy']:.2%}")
-    if risk_res:
-        sel = risk_res["feature_sets"]["weather"]["selected"]
-        st.markdown(f"**Risk model:** {sel}")
-    st.caption("B.Tech CSE-AI Final-Year Project")
+# --------------------------------------------------------------------------- header
+ui.hero()
+page = st.radio("Navigation", ["Overview", "Detect fire", "Weather risk", "Performance", "About"],
+                horizontal=True, key="nav", label_visibility="collapsed")
 
 
-# =========================================================================== HOME
-if page == "🏠 Home":
-    st.markdown('<div class="hero"><h1>🌲 ForestGuard AI</h1>'
-                '<p>Intelligent Forest Fire Detection and Environmental Risk Assessment</p></div>',
-                unsafe_allow_html=True)
-    st.write("ForestGuard AI combines **deep learning** and **machine learning** to support forest-fire "
-             "monitoring. It has two independent modules: one checks an **image** for visible fire, the "
-             "other estimates how **fire-conducive the weather conditions** are. A third module explains "
-             "the image decision with **Grad-CAM** heatmaps.")
+# =========================================================================== OVERVIEW
+if page == "Overview":
     c1, c2, c3, c4 = st.columns(4)
     if model_cfg:
-        metric_card(c1, f"{model_cfg['test_metrics']['accuracy']:.1%}", f"Image test accuracy ({model_cfg['architecture']})")
+        metric_card(c1, f"{model_cfg['test_metrics']['accuracy']:.1%}", "Image test accuracy")
         metric_card(c2, f"{model_cfg['test_metrics']['recall_fire']:.1%}", "Fire recall on test images")
     if risk_res:
         fs = risk_res["feature_sets"]["weather_fwi"]
-        metric_card(c3, f"{fs['models'][fs['selected']]['test']['accuracy']:.1%}", "Risk model test accuracy (weather + FWI)")
+        metric_card(c3, f"{fs['models'][fs['selected']]['test']['accuracy']:.1%}", "Risk accuracy (weather + FWI)")
     if data_sum:
         metric_card(c4, f"{data_sum['total_images']:,}", "Real forest images used")
     st.write("")
     a, b, c = st.columns(3)
-    a.markdown('<div class="card"><h4>🔥 Module A - Fire Detection</h4>Upload a forest image. A fine-tuned '
-               'CNN (chosen from 4 compared architectures) classifies it as <b>Fire</b> or <b>No Fire</b> '
-               'with a confidence score.</div>', unsafe_allow_html=True)
-    b.markdown('<div class="card"><h4>🌡️ Module B - Environmental Risk</h4>Enter temperature, humidity, wind '
-               'and rain (optionally the FWI indices). A model trained on the UCI Algerian Forest Fires data '
-               'returns a Low / Moderate / High risk category.</div>', unsafe_allow_html=True)
-    c.markdown('<div class="card"><h4>🧠 Module C - Explainable AI</h4>Grad-CAM highlights the image regions '
-               'that most influenced the CNN\'s decision, so you can see <i>why</i> it predicted fire.'
-               '</div>', unsafe_allow_html=True)
+    a.markdown('<div class="card fire"><h4>Fire detection</h4>Upload a forest image. A fine-tuned CNN, chosen '
+               'from 4 compared architectures, classifies it as <b>Fire</b> or <b>No Fire</b> with a '
+               'confidence score.</div>', unsafe_allow_html=True)
+    b.markdown('<div class="card warn"><h4>Weather risk</h4>Enter temperature, humidity, wind and rain. A model '
+               'trained on the UCI Algerian Forest Fires data returns a Low, Moderate or High risk '
+               'category.</div>', unsafe_allow_html=True)
+    c.markdown('<div class="card info"><h4>Explainable results</h4>A Grad-CAM heatmap highlights the image '
+               'regions that most influenced the decision, so you can see why it predicted fire.</div>',
+               unsafe_allow_html=True)
     st.write("")
-    st.markdown("#### How the system works")
+    st.subheader("How the system works")
     show_image(C.DOCS_DIR / "architecture.png")
-    st.markdown('<p class="note">Image detection and environmental risk are separate tasks. Detecting fire in '
-                'an image does not predict future fires, and the risk module does not say where or when a '
-                'fire will start.</p>', unsafe_allow_html=True)
+    st.markdown('<p class="note">Image detection and weather risk are separate tasks. Detecting fire in an '
+                'image does not predict future fires, and the risk module does not say where or when a fire '
+                'will start.</p>', unsafe_allow_html=True)
 
 # =========================================================================== DETECTION
-elif page == "🔥 Fire Detection":
-    st.title("🔥 Forest Fire Detection")
-    st.write("Upload a forest image (JPG / PNG). The model predicts **Fire** or **No Fire** and shows a "
-             "Grad-CAM explanation.")
+elif page == "Detect fire":
     try:
-        model, cfg = get_fire_model()
+        get_fire_model()
     except Exception as e:  # missing model file etc.
         st.error(f"The image model could not be loaded: {e}")
         st.stop()
 
-    left, right = st.columns([1, 1])
-    with left:
-        up = st.file_uploader("Upload image", type=["jpg", "jpeg", "png", "bmp", "webp"])
-        samples = sorted(SAMPLES_DIR.glob("*.*")) if SAMPLES_DIR.exists() else []
-        choice = None
-        if samples:
-            choice = st.selectbox("...or try an image from the held-out TEST set",
-                                  ["(none)"] + [p.name for p in samples])
+    left, right = st.columns([2, 3], gap="large")
     source, name = None, None
-    if up is not None:
-        source, name = up.getvalue(), up.name
-    elif choice and choice != "(none)":
-        source, name = (SAMPLES_DIR / choice).read_bytes(), choice
-
-    if source is None:
-        st.info("Upload an image or pick a sample to begin.")
-        st.stop()
-
-    from src.fire_detection import load_image
-    try:
-        img = load_image(source)
-    except ValueError as e:
-        st.error(str(e))
-        st.stop()
     with left:
-        st.image(source, caption=f"Preview: {name}", use_container_width=True)
-        run = st.button("🔍 Detect Fire", type="primary", use_container_width=True)
-    if run:
-        from src.gradcam import explain
+        samples = sorted(SAMPLES_DIR.glob("*.*"))
+        mode = st.segmented_control("Image source", ["Samples", "Upload", "Camera"], default="Samples",
+                                    label_visibility="collapsed")
+        if mode == "Upload":
+            up = st.file_uploader("Upload image", type=["jpg", "jpeg", "png", "bmp", "webp"])
+            if up is not None:
+                source, name = up.getvalue(), up.name
+        elif mode == "Camera":
+            shot = st.camera_input("Take a photo")
+            if shot is not None:
+                source, name = shot.getvalue(), "camera photo"
+        elif samples:
+            st.caption("Test images, never used in training")
+            path = ui.thumbnail_picker(samples)
+            source, name = path.read_bytes(), path.name
+
+    with right:
+        if source is None:
+            st.info("Choose a sample, upload an image or take a photo to see the result here.")
+            st.stop()
         with st.spinner("Analysing image ..."):
             try:
-                pred, cam, ov = explain(img, model, cfg)
+                img, pred, ov = analyse(source)
+            except ValueError as e:
+                st.error(str(e))
+                st.stop()
             except Exception as e:
                 st.error(f"Prediction failed: {e}")
                 st.stop()
-        with right:
-            css = "result-fire" if pred["label"] == "Fire" else "result-safe"
-            icon = "🔥" if pred["label"] == "Fire" else "🌲"
-            st.markdown(f'<div class="{css}"><h2>{icon} {pred["label"]}</h2>'
-                        f'Confidence: <b>{pred["confidence"]:.1%}</b><br>'
-                        f'P(Fire) = {pred["p_fire"]:.4f} &nbsp;|&nbsp; decision threshold {pred["threshold"]}<br>'
-                        f'Model: <b>{pred["model"]}</b></div>', unsafe_allow_html=True)
-            st.progress(min(max(pred["p_fire"], 0.0), 1.0), text="Probability of fire")
-            st.markdown("##### Grad-CAM explanation")
-            g1, g2 = st.columns(2)
-            g1.image(img, caption="Model input (224x224)", use_container_width=True)
-            g2.image(ov, caption="Grad-CAM overlay (red = high influence)", use_container_width=True)
-            st.markdown('<p class="note">Grad-CAM shows which regions influenced the prediction. It does not '
-                        'prove the prediction is correct. This module detects visible fire in a single image; it '
-                        'does not locate the fire on a map or predict spread.</p>', unsafe_allow_html=True)
+        fire = pred["label"] == "Fire"
+        ui.status("fire" if fire else "safe", "Fire detected" if fire else "No fire detected",
+                  f"Confidence: <b>{pred['confidence']:.1%}</b>")
+        g1, g2 = st.columns(2)
+        g1.image(source, caption=name, use_container_width=True)
+        g2.image(ov, caption="Grad-CAM: red marks high influence", use_container_width=True)
+        m1, m2, m3 = st.columns(3)
+        metric_card(m1, f"{pred['p_fire']:.1%}", "Probability of fire")
+        metric_card(m2, f"{pred['threshold']:.0%}", "Decision threshold")
+        metric_card(m3, "224 px", "Model input size")
+        st.markdown(f'<p class="note">Model: {pred["model"]}. Grad-CAM shows which regions influenced the '
+                    'prediction; it does not prove the prediction is correct. A single image cannot locate a '
+                    'fire on a map or predict its spread.</p>', unsafe_allow_html=True)
+        buf = io.BytesIO()
+        Image.fromarray(ov).save(buf, "PNG")
+        st.download_button("Download heatmap", buf.getvalue(), f"gradcam_{Path(name).stem}.png", "image/png")
 
 # =========================================================================== RISK
-elif page == "🌡️ Environmental Risk":
-    st.title("🌡️ Environmental Fire-Risk Assessment")
+elif page == "Weather risk":
     st.write("Enter the weather conditions. A machine-learning model trained on the **UCI Algerian Forest "
              "Fires** dataset estimates how closely they match days on which forest fires occurred.")
-    st.warning("Values are entered manually by you. They are **not** live weather or sensor readings.")
+    st.info("Values are entered manually by you. They are **not** live weather or sensor readings.")
     from src.risk_prediction import FEATURE_INFO, FWI, WEATHER, assess_risk
     mode = st.radio("Input level", ["Basic weather (4 inputs)", "Weather + Fire Weather Index components (10 inputs)"],
                     horizontal=True)
@@ -215,7 +177,7 @@ elif page == "🌡️ Environmental Risk":
             for i, f in enumerate(FWI):
                 vals[f] = cols[i].number_input(f"{f}", value=defaults[f], step=0.1, format="%.1f",
                                                help=FEATURE_INFO[f][0])
-        submitted = st.form_submit_button("🌡️ Assess Risk", type="primary")
+        submitted = st.form_submit_button("Assess risk", type="primary")
     if submitted:
         try:
             r = assess_risk(vals, fs)
@@ -225,14 +187,11 @@ elif page == "🌡️ Environmental Risk":
         except FileNotFoundError as e:
             st.error(str(e)); st.stop()
         cat = r["risk_category"]
-        icon = {"Low": "🟢", "Moderate": "🟠", "High": "🔴"}[cat]
         a, b = st.columns([1, 1.3])
         with a:
-            st.markdown(f'<div class="risk-box risk-{cat}"><h2 style="margin:0">{icon} {cat} risk</h2>'
-                        f'Probability that conditions resemble a recorded fire day: '
-                        f'<b>{r["probability_fire_conditions"]:.1%}</b><br>'
-                        f'Model: <b>{r["model"]}</b> (trained ML model, feature set: {fs})</div>',
-                        unsafe_allow_html=True)
+            ui.status({"Low": "safe", "Moderate": "warn", "High": "fire"}[cat], f"{cat} risk",
+                      f'Probability that conditions resemble a recorded fire day: '
+                      f'<b>{r["probability_fire_conditions"]:.1%}</b><br>Model: {r["model"]}')
             st.progress(r["probability_fire_conditions"])
             st.caption("Categories: Low < 33% ≤ Moderate < 66% ≤ High")
             for w in r["warnings"]:
@@ -253,9 +212,8 @@ elif page == "🌡️ Environmental Risk":
                     unsafe_allow_html=True)
 
 # =========================================================================== PERFORMANCE
-elif page == "📊 Model Performance":
-    st.title("📊 Model Performance")
-    t1, t2, t3 = st.tabs(["🔥 Image models", "🌡️ Risk models", "🗂️ Dataset analysis"])
+elif page == "Performance":
+    t1, t2, t3 = st.tabs(["Image models", "Risk models", "Dataset"])
     with t1:
         cmp_csv = OUT / "model_comparison" / "model_comparison.csv"
         if not cmp_csv.exists():
@@ -347,7 +305,6 @@ elif page == "📊 Model Performance":
 
 # =========================================================================== ABOUT
 else:
-    st.title("ℹ️ About the Project")
     about = C.DOCS_DIR / "about.md"
     if about.exists():
         st.markdown(about.read_text())
