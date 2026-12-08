@@ -1,0 +1,73 @@
+{
+  "architecture": "MobileNetV3Large",
+  "input_size": [
+    224,
+    224,
+    3
+  ],
+  "class_mapping": {
+    "0": "No Fire",
+    "1": "Fire"
+  },
+  "output": "sigmoid probability of class 1 (Fire)",
+  "threshold": 0.5,
+  "preprocessing": {
+    "steps": [
+      "open image",
+      "convert to RGB",
+      "resize to 224x224 (bilinear)",
+      "keras.applications.mobilenet_v3.preprocess_input"
+    ]
+  },
+  "gradcam_layer": "activation_19",
+  "selection_rule": "highest validation fire-recall among models within 1 pp of best validation fire-F1 (test set not used)",
+  "val_metrics": {
+    "n": 1574,
+    "accuracy": 0.9739517153748412,
+    "precision_fire": 0.9720812182741116,
+    "recall_fire": 0.975796178343949,
+    "f1_fire": 0.9739351557533376,
+    "precision_macro": 0.9739540951421448,
+    "recall_macro": 0.9739563908196298,
+    "f1_macro": 0.9739517048607957,
+    "roc_auc": 0.9970792666682813,
+    "confusion_matrix": [
+      [
+        767,
+        22
+      ],
+      [
+        19,
+        766
+      ]
+    ],
+    "false_negatives_missed_fires": 19,
+    "false_positives_false_alarms": 22
+  },
+  "test_metrics": {
+    "n": 1575,
+    "accuracy": 0.986031746031746,
+    "precision_fire": 0.9897567221510883,
+    "recall_fire": 0.9822109275730623,
+    "f1_fire": 0.985969387755102,
+    "precision_macro": 0.9860622401687431,
+    "recall_macro": 0.9860293216545515,
+    "f1_macro": 0.986031470110168,
+    "roc_auc": 0.9979279407116919,
+    "confusion_matrix": [
+      [
+        780,
+        8
+      ],
+      [
+        14,
+        773
+      ]
+    ],
+    "false_negatives_missed_fires": 14,
+    "false_positives_false_alarms": 8
+  },
+  "params": 2997313,
+  "model_size_mb": 29.293454,
+  "inference_ms_per_image": 160.21873474121094
+}
