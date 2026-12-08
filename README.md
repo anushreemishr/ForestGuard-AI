@@ -1,8 +1,8 @@
-# 🌲 ForestGuard AI
+#  ForestGuard AI
 
 **Intelligent Forest Fire Detection System Using Deep Learning**
 
-*B.Tech CSE-AI final-year major project.* Every number in this README was produced by the code in this repository (`outputs/`, `models/model_config.json`) and inserted automatically by `scripts/render_docs.py`.
+Every number in this README was produced by the code in this repository (`outputs/`, `models/model_config.json`) and inserted automatically by `scripts/render_docs.py`.
 
 ---
 
