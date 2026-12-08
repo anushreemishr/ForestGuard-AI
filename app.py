@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import hashlib
 import io
-import json
 from pathlib import Path
 
 import streamlit as st
@@ -35,20 +34,9 @@ def analyse(source: bytes):
     return pred, overlay
 
 
-def read_json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-model_cfg = read_json(C.MODELS_DIR / "model_config.json")
-data_sum = read_json(C.OUTPUTS_DIR / "dataset_analysis" / "dataset_summary.json")
-
 ui.inject_css()
 ui.header()
-ui.figures(model_cfg["test_metrics"], data_sum["total_images"])
-ui.section("scan", "Scan an image",
-           "Add a photo, run the scan, and read the verdict with a heatmap of what the model looked at.")
-
-left, right = st.columns(2, gap="medium")
+left, right = st.container(key="scanner").columns(2, gap="large")
 
 # --------------------------------------------------------------------------- choose an image
 source, name = None, None
@@ -108,7 +96,4 @@ with right, st.container(key="result_panel"):
         st.download_button("Download heatmap", buf.getvalue(), f"gradcam_{Path(name).stem}.png",
                            "image/png", use_container_width=True)
 
-ui.how_it_works()
-ui.test_results(model_cfg)
-ui.limits()
 ui.footer()
