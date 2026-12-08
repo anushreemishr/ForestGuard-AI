@@ -132,8 +132,6 @@ with right, st.container(key="result_panel"):
                 st.stop()
         ui.verdict(pred)
         st.image(overlay, use_container_width=True)
-        st.caption("Heatmap of what the model looked at: red areas influenced the decision most. "
-                   "It does not prove the result is correct.")
         buf = io.BytesIO()
         Image.fromarray(overlay).save(buf, "PNG")
         st.download_button("Download heatmap", buf.getvalue(), f"gradcam_{Path(name).stem}.png",
