@@ -128,8 +128,8 @@ def verdict(pred: dict) -> None:
 
 
 def footer() -> None:
-    _html('<div class="band foot"><div class="wrap"><span>ForestGuard AI. B.Tech CSE-AI final-year project.</span>'
-          '<span>Results can be wrong. For a real fire, call your local emergency number.</span></div></div>')
+    _html('<div class="band foot"><div class="wrap"><span>ForestGuard AI</span>'
+          '<span>Results can be wrong.</span></div></div>')
 
 
 @st.cache_data(show_spinner=False)
