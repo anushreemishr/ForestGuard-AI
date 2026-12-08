@@ -159,6 +159,8 @@ DSX is much harder than the main test set (small, distant fires and deliberate l
 
 Each step is a fully retrained model. Picking look-alikes by file name and mining the model's own mistakes removed most DSX false alarms but hardly moved the sunlit-forest photo, because the training data held almost no such scenes (only 1 of the 16 most similar no-fire training images showed a sun in the trees). A synthetic glare helped a little; real sunlight-through-trees photos fixed it. The price is visible in the last column: as the model became stricter about bright yellow light, it missed more small or faint fires on DSX.
 
+**Testing:** **23 of 23 automated tests passed, 0 failed** (pytest, run on 2026-12-08 20:55 UTC, 91 s). Details: [docs/testing_report.md](docs/testing_report.md).
+
 ## 12. Installation
 ```bash
 # 1. get the project folder, then:
@@ -205,11 +207,11 @@ Smoke and fire localisation (YOLO / segmentation), thermal cameras, more diverse
 ## References
 1. M. N. Mowla, D. Asadi, K. N. Tekeoglu, S. Masum, K. Rabie, "UAVs-FFDB: A high-resolution dataset for advancing forest fire detection and monitoring using unmanned aerial vehicles (UAVs)," *Data in Brief*, vol. 55, 110706, 2024. doi:10.1016/j.dib.2024.110706
 2. A. Khan, "Dataset for Forest Fire Detection," Mendeley Data, V1, 2020. doi:10.17632/gjmr63rz2r.1
-4. M. Aarich, A. Rouijel, A. Amine, "Deep Learning Approaches for Forest Fires Detection and Prediction using satellite Images," *Procedia Computer Science*, vol. 251, pp. 758-763, 2024. doi:10.1016/j.procs.2024.11.181
-5. M. Tan, Q. V. Le, "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks," ICML 2019.
-6. K. He, X. Zhang, S. Ren, J. Sun, "Deep Residual Learning for Image Recognition," CVPR 2016.
-7. A. Howard et al., "Searching for MobileNetV3," ICCV 2019.
-8. G. Huang, Z. Liu, L. van der Maaten, K. Q. Weinberger, "Densely Connected Convolutional Networks," CVPR 2017.
-9. R. R. Selvaraju et al., "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization," ICCV 2017.
-11. Zhong, Liang, He, Yi, "DS and DSX: Multi-Scenario Fire Classification Datasets with a Hard-Negative Confusor Challenge Set," Zenodo, 2026. doi:10.5281/zenodo.24358401
-12. Wikimedia Commons contributors, photos listed with author and license in `docs/commons_attribution.md`.
+3. M. Aarich, A. Rouijel, A. Amine, "Deep Learning Approaches for Forest Fires Detection and Prediction using satellite Images," *Procedia Computer Science*, vol. 251, pp. 758-763, 2024. doi:10.1016/j.procs.2024.11.181
+4. M. Tan, Q. V. Le, "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks," ICML 2019.
+5. K. He, X. Zhang, S. Ren, J. Sun, "Deep Residual Learning for Image Recognition," CVPR 2016.
+6. A. Howard et al., "Searching for MobileNetV3," ICCV 2019.
+7. G. Huang, Z. Liu, L. van der Maaten, K. Q. Weinberger, "Densely Connected Convolutional Networks," CVPR 2017.
+8. R. R. Selvaraju et al., "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization," ICCV 2017.
+9. Zhong, Liang, He, Yi, "DS and DSX: Multi-Scenario Fire Classification Datasets with a Hard-Negative Confusor Challenge Set," Zenodo, 2026. doi:10.5281/zenodo.24358401
+10. Wikimedia Commons contributors, photos listed with author and license in `docs/commons_attribution.md`.

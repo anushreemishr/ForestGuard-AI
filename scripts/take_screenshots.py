@@ -35,7 +35,8 @@ with sync_playwright() as p:
     for sample, shot in [("test_deepfire_fire_2", "02_detection_fire"),
                          ("test_uavsffdb_nofire_1", "03_detection_nofire")]:
         page.get_by_role("button", name=sample).click(); wait_idle(page)
-        page.get_by_role("button", name="Run scan").click(); wait_idle(page, 4)
+        page.get_by_role("button", name="Run scan").click()
+        page.get_by_text("Download heatmap").wait_for(timeout=120000); wait_idle(page, 3)
         page.screenshot(path=str(OUT / f"{shot}.png"), full_page=True)
     b.close()
 print("screenshots in", OUT)

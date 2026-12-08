@@ -43,33 +43,24 @@ def architecture():
     box(ax, 4.0, 4.3, 2.4, 1.3, "Streamlit\nInterface\n(app.py)", COL["ui"], 10)
     arrow(ax, (2.2, 4.3), (2.8, 4.3)); arrow(ax, (2.8, 4.0), (2.2, 4.0))
     # image pipeline (top)
-    ax.text(10, 7.75, "Image Detection Pipeline (Module A + C)", ha="center", fontsize=11, color=COL["img"], fontweight="bold")
+    ax.text(10, 7.75, "Image Detection Pipeline (Module A + B)", ha="center", fontsize=11, color=COL["img"], fontweight="bold")
     xs = [6.6, 8.6, 10.6, 12.6, 14.6]
-    labels = ["Image\nUpload", "Preprocessing\nRGB, 224x224,\narch. preprocess", "Selected CNN\n(best of 4,\nfine-tuned)",
+    labels = ["Image\nUpload", "Preprocessing\nRGB, 224x224,\narch. preprocess", "Selected CNN\n(best of 3,\nfine-tuned)",
               "Fire / No Fire\n+ Confidence", "Grad-CAM\nExplanation"]
     for x, l in zip(xs, labels):
         box(ax, x, 6.6, 1.75, 1.3, l, COL["img"] if "Grad" not in l else COL["xai"], 8.5)
     for a, b in zip(xs, xs[1:]):
         arrow(ax, (a + 0.88, 6.6), (b - 0.88, 6.6))
     arrow(ax, (5.2, 4.8), (5.9, 6.1))
-    # env pipeline (bottom)
-    ax.text(10, 0.55, "Environmental Risk Pipeline (Module B)", ha="center", fontsize=11, color="#b08900", fontweight="bold")
-    xs2 = [6.6, 8.6, 10.6, 12.6]
-    labels2 = ["Environmental\nInput (T, RH,\nwind, rain, FWI)", "Validation +\nImputer/Scaler\npipeline",
-               "ML model\n(Gradient Boosting /\nRandom Forest)", "Risk Category\nLow / Moderate /\nHigh + factors"]
-    for x, l in zip(xs2, labels2):
-        box(ax, x, 2.0, 1.75, 1.3, l, COL["env"], 8.5, tc="#1b1b1b")
-    for a, b in zip(xs2, xs2[1:]):
-        arrow(ax, (a + 0.88, 2.0), (b - 0.88, 2.0))
-    arrow(ax, (5.2, 3.8), (5.9, 2.5))
     # dashboard
-    box(ax, 14.6, 4.3, 1.9, 1.2, "Dashboard\nResults +\nPerformance", COL["out"], 9)
-    arrow(ax, (14.6, 5.95), (14.6, 4.9)); arrow(ax, (13.5, 2.3), (14.3, 3.7))
+    box(ax, 14.6, 4.3, 1.9, 1.2, "Web page\nresult +\ndownload", COL["out"], 9)
+    arrow(ax, (14.6, 5.95), (14.6, 4.9))
     arrow(ax, (13.65, 4.3), (5.2, 4.3), color="#2a9d8f", ls="--")
+    ax.set_ylim(3.2, 8.5); fig.set_size_inches(16, 5.6)
     # storage
-    box(ax, 8.6, 4.3, 2.4, 0.9, "models/  best_forest_fire_model.keras\nfire_risk_model.pkl", COL["store"], 7.5)
-    box(ax, 11.4, 4.3, 2.2, 0.9, "outputs/  metrics,\nplots, Grad-CAM", COL["store"], 7.5)
-    arrow(ax, (9.6, 4.75), (10.4, 5.95), ls=":"); arrow(ax, (9.6, 3.85), (10.4, 2.65), ls=":")
+    box(ax, 8.6, 4.3, 2.4, 0.9, "models/  best_forest_fire_model.keras\nmodel_config.json", COL["store"], 7.5)
+    box(ax, 11.4, 4.3, 2.2, 0.9, "assets/  sample\nimages", COL["store"], 7.5)
+    arrow(ax, (9.6, 4.75), (10.4, 5.95), ls=":")
     plt.tight_layout(); plt.savefig(DOCS / "architecture.png", dpi=140); plt.close()
 
 
@@ -78,7 +69,7 @@ def workflow():
     steps = [("1. Dataset research\n& download", COL["data"]), ("2. Inventory, corrupt\n& duplicate checks", COL["data"]),
              ("3. Near-duplicate\ngrouping", COL["data"]), ("4. Group-aware\n70/15/15 split", COL["data"]),
              ("5. EDA &\nresize 224x224", COL["data"])]
-    steps2 = [("6. Train 4 CNNs\n(frozen -> fine-tune)", COL["model"]), ("7. Select model on\nVALIDATION metrics", COL["model"]),
+    steps2 = [("6. Train 3 CNNs\n(frozen -> fine-tune)", COL["model"]), ("7. Select model on\nVALIDATION metrics", COL["model"]),
               ("8. Evaluate once on\nindependent TEST", COL["model"]), ("9. Grad-CAM\nexplanations", COL["xai"]),
               ("10. Streamlit app\n+ tests + docs", COL["ui"])]
     for i, (t, c) in enumerate(steps):
@@ -91,32 +82,23 @@ def workflow():
         if i:
             arrow(ax, (x + 2.95 - 1.2, 1.9), (x + 1.2, 1.9))
     arrow(ax, (1.6 + 4 * 2.95, 3.95), (1.6 + 4 * 2.95, 2.55))
-    ax.text(7.5, 0.45, "Parallel track: UCI Algerian Forest Fires -> cleaning -> 4 ML models (5-fold CV) -> "
-            "test evaluation -> risk module", ha="center", fontsize=9.5, style="italic", color="#7a5c00")
     plt.tight_layout(); plt.savefig(DOCS / "workflow.png", dpi=140); plt.close()
 
 
 def data_flow():
-    fig, ax = canvas(15, 7.5, "ForestGuard AI - Data Flow Diagram (Level 1)")
+    fig, ax = canvas(15, 5.0, "ForestGuard AI - Data Flow Diagram (Level 1)")
     box(ax, 1.5, 5.6, 2.2, 1.0, "User\n(image)", COL["user"], 9)
-    box(ax, 1.5, 1.9, 2.2, 1.0, "User\n(weather values)", COL["user"], 9)
     procs = [(5.0, 5.6, "P1 Validate &\nload image"), (8.3, 5.6, "P2 Preprocess\n(resize, RGB,\npreprocess_input)"),
              (11.6, 5.6, "P3 CNN inference\n+ Grad-CAM")]
     for x, y, t in procs:
         ax.add_patch(plt.Circle((x, y), 1.05, fc=COL["img"], ec="#222")); ax.text(x, y, t, ha="center", va="center", color="white", fontsize=8.5, fontweight="bold")
-    procs2 = [(5.0, 1.9, "P4 Validate\nranges"), (8.3, 1.9, "P5 Impute +\nscale"), (11.6, 1.9, "P6 ML risk\nmodel")]
-    for x, y, t in procs2:
-        ax.add_patch(plt.Circle((x, y), 1.0, fc=COL["env"], ec="#222")); ax.text(x, y, t, ha="center", va="center", color="#1b1b1b", fontsize=8.5, fontweight="bold")
     arrow(ax, (2.6, 5.6), (3.95, 5.6)); arrow(ax, (6.05, 5.6), (7.25, 5.6)); arrow(ax, (9.35, 5.6), (10.55, 5.6))
-    arrow(ax, (2.6, 1.9), (4.0, 1.9)); arrow(ax, (6.0, 1.9), (7.3, 1.9)); arrow(ax, (9.3, 1.9), (10.6, 1.9))
-    for y, t in [(3.75, "D1 models/best_forest_fire_model.keras + model_config.json"),
-                 (3.15, "D2 models/fire_risk_model.pkl + preprocessing_pipeline.pkl")]:
-        ax.plot([6.3, 12.9], [y + .22, y + .22], color="#444"); ax.plot([6.3, 12.9], [y - .22, y - .22], color="#444")
-        ax.text(9.6, y, t, ha="center", va="center", fontsize=8.5)
-    arrow(ax, (11.6, 3.98), (11.6, 4.55), ls=":"); arrow(ax, (11.6, 2.92), (11.6, 2.9 - 0.0), ls=":")
+    ax.plot([6.3, 12.9], [3.47, 3.47], color="#444"); ax.plot([6.3, 12.9], [3.03, 3.03], color="#444")
+    ax.text(9.6, 3.25, "D1 models/best_forest_fire_model.keras + model_config.json", ha="center", va="center", fontsize=8.5)
+    arrow(ax, (11.6, 3.5), (11.6, 4.55), ls=":")
     box(ax, 14.0, 5.6, 1.7, 1.2, "Result:\nlabel,\nconfidence,\nheatmap", COL["out"], 8.5)
-    box(ax, 14.0, 1.9, 1.7, 1.2, "Result:\nrisk category,\nprobability,\nfactors", COL["out"], 8.5)
-    arrow(ax, (12.65, 5.6), (13.15, 5.6)); arrow(ax, (12.6, 1.9), (13.15, 1.9))
+    arrow(ax, (12.65, 5.6), (13.15, 5.6))
+    ax.set_ylim(2.5, 7.0)
     plt.tight_layout(); plt.savefig(DOCS / "data_flow.png", dpi=140); plt.close()
 
 

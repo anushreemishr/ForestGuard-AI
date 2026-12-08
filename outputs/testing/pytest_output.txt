@@ -1,16 +1,35 @@
-﻿============================= test session starts =============================
-platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ASUS\anaconda3\python.exe
 rootdir: C:\Users\ASUS\Desktop\fire detection\ForestGuard-AI-lite\ForestGuard-AI
 plugins: anyio-4.2.0
-collected 43 items
+collecting ... collected 23 items
 
-tests\test_app.py .........                                              [ 20%]
-tests\test_prediction.py .........                                       [ 41%]
-tests\test_preprocessing.py ............                                 [ 69%]
-tests\test_risk_assessment.py .............                              [100%]
+tests/test_app.py::test_app_starts PASSED                                [  4%]
+tests/test_app.py::test_result_only_after_run_scan PASSED                [  8%]
+tests/test_prediction.py::test_model_and_config_saved PASSED             [ 13%]
+tests/test_prediction.py::test_model_loads_with_expected_io PASSED       [ 17%]
+tests/test_prediction.py::test_all_candidates_saved_and_reload PASSED    [ 21%]
+tests/test_prediction.py::test_single_image_prediction_is_valid[test_deepfire_fire_1.jpg] PASSED [ 26%]
+tests/test_prediction.py::test_single_image_prediction_is_valid[test_uavsffdb_nofire_1.png] PASSED [ 30%]
+tests/test_prediction.py::test_fire_and_nofire_test_images PASSED        [ 34%]
+tests/test_prediction.py::test_reported_test_metrics_are_reproducible PASSED [ 39%]
+tests/test_prediction.py::test_prediction_is_deterministic PASSED        [ 43%]
+tests/test_prediction.py::test_gradcam_output PASSED                     [ 47%]
+tests/test_preprocessing.py::test_dataset_loaded_with_expected_counts PASSED [ 52%]
+tests/test_preprocessing.py::test_dsx_challenge_images_not_in_training_data PASSED [ 56%]
+tests/test_preprocessing.py::test_class_mapping PASSED                   [ 60%]
+tests/test_preprocessing.py::test_no_corrupted_images_kept PASSED        [ 65%]
+tests/test_preprocessing.py::test_split_proportions PASSED               [ 69%]
+tests/test_preprocessing.py::test_no_group_leakage PASSED                [ 73%]
+tests/test_preprocessing.py::test_no_exact_duplicate_across_splits PASSED [ 78%]
+tests/test_preprocessing.py::test_no_image_in_two_splits PASSED          [ 82%]
+tests/test_preprocessing.py::test_processed_images_exist_and_are_224_rgb PASSED [ 86%]
+tests/test_preprocessing.py::test_load_rgb_converts_rgba_and_grayscale PASSED [ 91%]
+tests/test_preprocessing.py::test_load_image_from_bytes_and_rejects_non_image PASSED [ 95%]
+tests/test_preprocessing.py::test_dhash_is_resize_robust PASSED          [100%]
 
 ============================== warnings summary ===============================
-tests/test_app.py::test_detection_with_sample_image
+tests/test_app.py::test_result_only_after_run_scan
 tests/test_prediction.py::test_single_image_prediction_is_valid[test_deepfire_fire_1.jpg]
 tests/test_prediction.py::test_single_image_prediction_is_valid[test_uavsffdb_nofire_1.png]
 tests/test_prediction.py::test_prediction_is_deterministic
@@ -21,4 +40,4 @@ tests/test_prediction.py::test_gradcam_output
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 - generated xml file: C:\Users\ASUS\Desktop\fire detection\ForestGuard-AI-lite\ForestGuard-AI\outputs\testing\pytest_results.xml -
-================== 43 passed, 6 warnings in 80.93s (0:01:20) ==================
+================== 23 passed, 6 warnings in 90.58s (0:01:30) ==================

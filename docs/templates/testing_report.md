@@ -18,8 +18,7 @@ Command: `python -m pytest tests -v --junitxml=outputs/testing/pytest_results.xm
 | Fire and no-fire image prediction, confidence | test_single_image_prediction_is_valid, test_fire_and_nofire_test_images, test_prediction_is_deterministic |
 | Independent test evaluation | test_reported_test_metrics_are_reproducible (re-evaluates all {{TEST_N}} test images) |
 | Grad-CAM | test_gradcam_output |
-| Risk: valid / invalid input, model execution, category | test_risk_assessment (12 cases incl. RH > 100, negative rain, text, missing, NaN) |
-| Application start-up, navigation, upload/prediction, risk, graphs, error handling | test_app (Streamlit AppTest: all 5 pages, sample-image detection, risk form, invalid RH error) |
+| Application start-up and scan flow | test_app (Streamlit AppTest: page starts, no result before *Run scan*, result after it, cleared when the image changes) |
 
 ## Manual checks
 | Check | Expected | Actual | Status |

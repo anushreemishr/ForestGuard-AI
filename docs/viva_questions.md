@@ -1,4 +1,4 @@
-# ForestGuard AI - Viva Preparation (50 questions)
+# ForestGuard AI - Viva Preparation (51 questions)
 
 Answers are written in simple language so you can explain them in your own words. Numbers marked as results come from the actual experiments in `outputs/`.
 
@@ -25,7 +25,7 @@ Giving a whole image one label from a fixed set. Here the set is {Fire, No Fire}
 Reusing a model already trained on a huge dataset (ImageNet, 1.2 million images, 1,000 classes) and adapting it to our task. The early layers already know general visual features, so we only need to train a small new head and fine-tune a few layers. This works well with a few thousand images and saves training time.
 
 **7. What is ImageNet?**
-A large public image dataset used to pre-train CNNs. We downloaded ImageNet weights for all four architectures from the Keras applications library.
+A large public image dataset used to pre-train CNNs. We downloaded ImageNet weights for every architecture from the Keras applications library.
 
 **8. What is an activation function? Why sigmoid at the output?**
 It adds non-linearity so the network can learn complex patterns (ReLU, Swish, etc. inside the network). The last layer uses sigmoid, which squeezes the output to 0-1, so it can be read as P(Fire). If P(Fire) ≥ 0.5 we predict Fire.
@@ -40,13 +40,13 @@ The optimiser updates the weights to reduce the loss. We used Adam. The learning
 An epoch is one full pass over the training data. A batch is the small group of images (32 here) processed before each weight update.
 
 **12. What is Streamlit?**
-A Python library that turns a Python script into an interactive web app with no HTML/JavaScript. Our dashboard (`app.py`) is built with it.
+A Python library that turns a Python script into an interactive web app without writing JavaScript. Our web app (`app.py`) is built with it.
 
 **13. Which datasets did you use?**
-UAVs-FFDB (drone images from Turkey, Mendeley Data, 2024), DeepFire "Dataset for Forest Fire Detection" (varied forest photos, Mendeley Data), and the UCI Algerian Forest Fires weather dataset. All are public and CC BY 4.0.
+UAVs-FFDB (drone images from Turkey, Mendeley Data, 2024), DeepFire "Dataset for Forest Fire Detection" (varied forest photos, Mendeley Data), a DS subset of fire look-alikes (Zenodo) and Wikimedia Commons photos. DSX (Zenodo) is used only as a challenge test.
 
 **14. What are the outputs of your system?**
-For an image: Fire / No Fire, confidence, P(Fire), model name and a Grad-CAM heatmap. For weather values: a Low / Moderate / High risk category, the probability that the conditions resemble a recorded fire day, and the contributing factors.
+For one image: Fire / No Fire, confidence and a Grad-CAM heatmap. For a batch of images: totals, a verdict and confidence per image, and a CSV file.
 
 ---
 
@@ -116,7 +116,7 @@ UAVs-FFDB (from the paper) is real drone footage, but from one site, with simila
 
 ---
 
-## C. Advanced (35-50)
+## C. Advanced (35-51)
 
 **35. How did you prevent data leakage?**
 (1) Split the original images before any augmentation. (2) The drone recorded at 3 frames/second, so neighbouring frames are almost identical. We verified that the evening subsets are stored in flight order and cut them into 10-second chunks; each chunk is one group. (3) For the other images we grouped visually near-identical images with average-linkage clustering of ImageNet embeddings. (4) Byte-identical files (14 found) are forced into the same group. (5) A stratified group split assigns each group wholly to train, validation or test. Automated tests confirm that no group or identical file appears in two splits.
@@ -136,44 +136,35 @@ A missed fire (false negative) can let a fire grow unchecked, which is far more 
 **40. What is the 90 % target result?**
 The target was ≥ 90 % accuracy on an independent test set. The selected MobileNetV3Large achieved **98.60%** on 1575 held-out test images (14 missed fires, 8 false alarm(s)). All 3 candidates scored between 96.19% and 98.60%. If the score is very high, be ready to explain why: the UAVs-FFDB scenes are very uniform (one site, staged fires), and DeepFire fire images are usually obvious. Cross-dataset check - Result: trained on DeepFire: 98.90% on its own test images vs 89.35% on UAVs-FFDB; trained on UAVs-FFDB: 100.00% on its own test images vs 72.32% on DeepFire. Accuracy drops clearly on a dataset the model has never seen, so the main test score is valid for images similar to these two datasets, not a guarantee for every real forest camera.
 
-**41. How does the environmental risk model work?**
-We trained Logistic Regression, Decision Tree, Random Forest and Gradient Boosting on the UCI Algerian Forest Fires data (244 days, label = fire occurred or not). Inputs pass through a pipeline (median imputer, standard scaler) and the model outputs the probability that the conditions resemble a recorded fire day. The probability is mapped to Low (< 33 %), Moderate (33-66 %) or High (≥ 66 %). Model choice is made by 5-fold cross-validation on the training split.
+**41. What are the limitations of your datasets?**
+UAVs-FFDB comes from one location with controlled fires, and some "fire incident" frames show stick piles before ignition (label noise). DeepFire images were collected through web searches, so their quality and source are mixed. None of the image datasets has smoke-only images, thermal images or night-time real wildfires.
 
-**42. What are your risk model results?**
-Basic weather (4 inputs): Gradient Boosting, test accuracy 85.25%, F1 86.96% (most important: Rain (0.50), Temperature (0.32), RH (0.15)). Weather + FWI (10 inputs): Random Forest, test accuracy 98.36%, F1 98.55% (most important: FFMC (0.33), ISI (0.28), FWI (0.19)). The test split has only 61 days, so each test day changes accuracy by about 1.6 points.
+**42. Can this system predict fire spread?**
+No. The model only detects visible fire in a single image. Predicting spread needs terrain, fuel maps, wind fields and physics or simulation models, which are future work.
 
-**43. What are FFMC, DMC, DC, ISI, BUI and FWI?**
-Components of the Canadian Fire Weather Index system. FFMC = dryness of fine surface fuel (litter), DMC = dryness of loosely compacted organic layers, DC = deep, long-term drought. ISI = expected rate of fire spread (FFMC + wind), BUI = total fuel available (DMC + DC), FWI = overall fire intensity index. They are computed from several days of weather and are strong predictors of fire.
+**43. What is the difference between detection and prediction?**
+Detection answers "is there a fire now in this image?". Prediction answers "where or when is a fire likely?" and needs other data such as weather, fuel and terrain. Our project does detection only.
 
-**44. What are the limitations of your datasets?**
-UAVs-FFDB comes from one location with controlled fires, and some "fire incident" frames show stick piles before ignition (label noise). DeepFire images were collected through web searches, so their quality and source are mixed. The risk data cover only 244 days in Algeria in one summer, so the model may not transfer to Indian forests without local data. None of the image datasets has smoke-only images, thermal images or night-time real wildfires.
+**44. How can satellite imagery be integrated in the future?**
+Use satellite hotspot products (NASA FIRMS: MODIS/VIIRS) as an extra alert source, train a CNN or segmentation model on Sentinel-2 / Landsat burned-area or smoke imagery, and use it to decide which areas the cameras should watch most closely.
 
-**45. Can this system predict fire spread?**
-No. The image module only detects visible fire in a single image. The risk module estimates whether conditions are fire-conducive. Predicting spread needs terrain, fuel maps, wind fields and physics or simulation models, which are future work.
+**45. How could the system be deployed in real forests?**
+Put cameras on watch-towers or drones. Run a lightweight model (MobileNetV3, quantised with TensorFlow Lite) on an edge device. Send alerts (SMS / app) with the image and Grad-CAM to a control room for human confirmation. Retrain regularly with local images.
 
-**46. What is the difference between detection and prediction?**
-Detection answers "is there a fire now in this image?". Prediction or risk assessment answers "how likely are conditions to support a fire?". They use different data (images vs weather) and are separate models in our system.
-
-**47. How can satellite imagery be integrated in the future?**
-Use satellite hotspot products (NASA FIRMS: MODIS/VIIRS) as an extra alert source, train a CNN or segmentation model on Sentinel-2 / Landsat burned-area or smoke imagery, and combine satellite-derived vegetation dryness (NDVI, NDMI) with weather to improve the risk model.
-
-**48. How could the system be deployed in real forests?**
-Put cameras on watch-towers or drones. Run a lightweight model (MobileNetV3, quantised with TensorFlow Lite) on an edge device. Send alerts (SMS / app) with the image and Grad-CAM to a control room for human confirmation. Feed the risk module automatically from a weather API or local weather stations, and retrain regularly with local images.
-
-**49. Why did you not just report your validation accuracy?**
+**46. Why did you not just report your validation accuracy?**
 The validation set was used for early stopping and model selection, so it has slightly influenced the model. The independent test set was never used for any decision, so it gives the unbiased estimate.
 
-**50. What would you improve with more time?**
-More diverse wildfire data (smoke, night, thermal), cross-dataset testing (train on one source, test on another), threshold tuning on validation data for higher fire recall, object detection to localise flames, probability calibration for the risk model, and a field trial with drone video.
+**47. What would you improve with more time?**
+More diverse wildfire data (smoke, night, thermal), cross-dataset testing (train on one source, test on another), threshold tuning on validation data for higher fire recall, object detection to localise flames, probability calibration, and a field trial with drone video.
 
-**51. Your model scores almost 100 % on the test set. Does it work on everything that looks like fire?**
-No, and we measured this. On DSX, a separate challenge set of 500 images with sunsets, glowing clouds, lamps and small fires, the models trained only on UAVs-FFDB + DeepFire scored about 60 % and called about half of the look-alikes Fire. They had learned the shortcut "bright orange glow = fire", because the training data contained no fire-coloured scenes without fire. We added 4,827 images from the DS dataset, mainly sunsets, sunrises and glowing clouds labelled No Fire, plus the same number of fire images, removed 207 images that were near-copies of DSX images, and retrained. DSX accuracy rose to about 90 % (results table in the README). DSX was never used for training or selection, so this is an honest estimate. The sunlit-forest case needed more work (question 53).
+**48. Your model scores almost 100 % on the test set. Does it work on everything that looks like fire?**
+No, and we measured this. On DSX, a separate challenge set of 500 images with sunsets, glowing clouds, lamps and small fires, the models trained only on UAVs-FFDB + DeepFire scored about 60 % and called about half of the look-alikes Fire. They had learned the shortcut "bright orange glow = fire", because the training data contained no fire-coloured scenes without fire. We added 4,827 images from the DS dataset, mainly sunsets, sunrises and glowing clouds labelled No Fire, plus the same number of fire images, removed 207 images that were near-copies of DSX images, and retrained. DSX accuracy rose to about 90 % (results table in the README). DSX was never used for training or selection, so this is an honest estimate. The sunlit-forest case needed more work (question 50).
 
-**52. Why is ResNet50 missing from the final model comparison?**
+**49. Why is ResNet50 missing from the final model comparison?**
 After the hard negatives were added (more than twice as many images as the original 3,543), fine-tuning ResNet50 ran out of the 4 GB memory of the laptop GPU (RTX 2050) every time, even with a smaller batch and with XLA compilation switched off. Rather than compare it at a different setting or on old data, we left it out and selected the final model among the other three, which were all trained the same way. On the original smaller dataset ResNet50 scored about the same as the others, so this does not change the conclusions.
 
-**53. A photo of sunlight shining through a forest was called "Fire". How did you fix it?**
+**50. A photo of sunlight shining through a forest was called "Fire". How did you fix it?**
 First we looked at Grad-CAM: the model was looking at the bright yellow sun, not at flames. With the baseline model the photo had P(fire) = 0.97. We tried four steps, retraining each time and keeping the photo out of training so it stayed a fair check. (1) DS hard negatives chosen by file name (sunsets, sunrises) and (2) hard-negative mining, where the trained model scored 12,668 unused DS no-fire images and we added the ones it got wrong, cut the false alarms on DSX a lot, but the photo was still "Fire". (3) A synthetic sun glare painted on training images of both classes helped only a little. The real reason was missing data: almost no training image showed sun through trees. (4) Adding 961 real sunlit-forest photos from Wikimedia Commons (plus 200 wildfire photos so "Commons photo" is not a shortcut) brought it to 0.49, which is No Fire. Lesson: a model only learns what its data shows, so the fix for a blind spot is data of that kind.
 
-**54. Did fixing the false alarms make anything worse?**
+**51. Did fixing the false alarms make anything worse?**
 Yes. On DSX, false alarms fell, but missed fires rose, because a model that is stricter about bright yellow light also doubts some small or faint real fires (step-by-step table in the README). For a fire alarm, a missed fire is usually worse than a false alarm, so this is a real trade-off and not a free improvement. Options: lower the decision threshold, chosen on validation data, to get recall back, or keep the model and let a human confirm alarms. We also noted that EfficientNetB0 gives the sunlit photo a much lower fire probability, but we kept the model chosen by our validation rule, because picking a model after looking at a test photo would make the test result dishonest.

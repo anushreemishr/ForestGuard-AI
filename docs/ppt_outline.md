@@ -5,32 +5,30 @@ Speaking time ≈ 12-15 minutes (about 1 minute per slide). Images referenced ar
 ---
 
 ### Slide 1 - Title
-- **ForestGuard AI: Intelligent Forest Fire Detection and Environmental Risk Prediction System Using Deep Learning and Machine Learning**
+- **ForestGuard AI: Intelligent Forest Fire Detection System Using Deep Learning**
 - Name, roll number, guide, department, institute, year
-- Visual: app home-page screenshot or `assets/samples/test_deepfire_fire_1.jpg`
+- Visual: app screenshot (`outputs/screenshots/01_home.png`) or `assets/samples/test_deepfire_fire_1.jpg`
 
 ### Slide 2 - Introduction
 - Forests: biodiversity, carbon storage, livelihoods
 - Wildfires are growing in frequency and intensity; early detection limits damage
-- AI can watch camera/drone images 24×7 and flag dangerous weather
-- Say: "Our system answers two separate questions - is there fire in this image, and are conditions fire-prone?"
+- AI can watch camera/drone images 24×7 and flag visible fire
+- Say: "Our system answers one question clearly - is there fire in this image, and what made the model think so?"
 
 ### Slide 3 - Problem Statement
 - Manual detection is slow and has limited coverage
 - Many AI demos report inflated accuracy because near-identical video frames leak into the test set
-- Goal: an accurate, honestly evaluated, explainable detection + risk system that runs on a normal laptop
+- Goal: an accurate, honestly evaluated, explainable detection system that runs on a normal laptop
 
 ### Slide 4 - Objectives
-1. Compare 4 pretrained CNNs for Fire / No Fire
+1. Compare pretrained CNNs for Fire / No Fire
 2. Leakage-safe split and independent test evaluation; target ≥ 90 %
-3. ML-based environmental risk from real labelled data
-4. Grad-CAM explanations
-5. Streamlit dashboard + automated tests
+3. Grad-CAM explanations
+4. Streamlit web app + automated tests
 
 ### Slide 5 - Literature Review
 - Aarich et al. 2024 - review of deep learning for fire detection/prediction from satellite images
 - Mowla et al. 2024 - UAVs-FFDB drone dataset (used here)
-- Abid & Izeboudjen 2020 - decision trees on Algerian forest-fire weather data (used here)
 - Architectures: ResNet (2016), DenseNet (2017), MobileNetV3 (2019), EfficientNet (2019); Grad-CAM (2017)
 - Gap: frame-level leakage, single-dataset testing, no explanations
 
@@ -40,14 +38,13 @@ Speaking time ≈ 12-15 minutes (about 1 minute per slide). Images referenced ar
 
 ### Slide 7 - Proposed System
 - Module A: CNN fire detection with confidence
-- Module B: ML environmental risk (Low / Moderate / High)
-- Module C: Grad-CAM
-- Module D: Streamlit dashboard
-- Key idea: separate tasks, honest evaluation
+- Module B: Grad-CAM explanation
+- Module C: Streamlit web app (single and batch scan)
+- Key idea: honest evaluation
 
 ### Slide 8 - System Architecture
 - Visual: `docs/architecture.png`
-- Walk through the image pipeline (top) and the risk pipeline (bottom)
+- Walk through the pipeline from upload to result
 
 ### Slide 9 - Dataset Description
 - UAVs-FFDB: 1,643 drone images, 4 classes → Fire 1,145 / No Fire 498 (Mendeley, CC BY 4.0)
@@ -55,7 +52,6 @@ Speaking time ≈ 12-15 minutes (about 1 minute per slide). Images referenced ar
 - Fire look-alikes: DS hard negatives + hard-negative mining (Zenodo, CC BY 4.0); 961 sunlight-through-trees + 200 wildfire photos (Wikimedia Commons)
 - DSX: 500 hard images, test only
 - Total 11,014 images · 0 corrupt · 14 exact duplicates
-- UCI Algerian Forest Fires: 244 days, 138 fire / 106 not fire, 10 weather/FWI features
 - Visual: `outputs/dataset_analysis/sample_images.png`, `class_distribution.png`
 
 ### Slide 10 - Methodology
@@ -74,9 +70,9 @@ Speaking time ≈ 12-15 minutes (about 1 minute per slide). Images referenced ar
 - Selected: **MobileNetV3Large** (validation-based rule)
 - Visual: `outputs/model_comparison/test_metrics_comparison.png`
 
-### Slide 12 - Implementation and Dashboard
-- Screenshots: Home page, Fire Detection result with Grad-CAM, Environmental Risk result, Model Performance page
-- (Take them with `streamlit run app.py`; use the held-out sample images in the dropdown)
+### Slide 12 - Implementation and Web App
+- Screenshots in `outputs/screenshots/`: the scanner, a fire result and a no-fire result
+- Live demo: `streamlit run app.py`, use the Samples tab or a batch scan
 - Tech stack: Python, TensorFlow/Keras, scikit-learn, OpenCV, Streamlit
 
 ### Slide 13 - Results
@@ -84,16 +80,15 @@ Speaking time ≈ 12-15 minutes (about 1 minute per slide). Images referenced ar
 - Confusion matrix: TN 780, FP 8, FN 14, TP 773 (`outputs/evaluation/confusion_matrix_test.png`)
 - Cross-dataset check: see table in README (shows real-world caution)
 - Sunlit-forest photo: P(fire) 0.97 → 0.49 after adding real sunlit-forest photos; fewer DSX false alarms but more missed small fires (trade-off)
-- Risk model: basic weather 85.25% (Gradient Boosting), weather + FWI 98.36% (Random Forest)
 - Grad-CAM examples: `outputs/gradcam/gradcam_examples.png`
-- Tests: 43 / 43 automated tests passed
+- Tests: 23 / 23 automated tests passed
 
 ### Slide 14 - Limitations and Future Scope
-- Limitations: single-site staged UAV fires, web images, no smoke/thermal/night data; fewer false alarms cost some missed small fires; image-level only; risk model from Algeria 2012; user-entered values
-- Future: YOLO localisation, thermal + satellite (FIRMS, Sentinel-2), live weather + FWI, TFLite on drones, alerts, Indian data
+- Limitations: single-site staged UAV fires, web images, no smoke/thermal/night data; fewer false alarms cost some missed small fires; image-level only; no live camera feed
+- Future: YOLO localisation, thermal + satellite (FIRMS, Sentinel-2), TFLite on drones, alerts, Indian data
 
 ### Slide 15 - Conclusion
-- A working, tested, explainable two-module system
+- A working, tested, explainable fire detection system
 - MobileNetV3Large reached 98.60% on a leakage-free independent test set; target ≥ 90 % yes for all candidates
 - Honest evaluation (validation-based selection, cross-dataset check) matters as much as the accuracy number
 - Thank you / Questions
