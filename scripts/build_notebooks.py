@@ -94,28 +94,6 @@ nb2 = nb([
     ("code", "display(Image(filename='outputs/gradcam/gradcam_examples.png'))"),
 ])
 
-nb3 = nb([
-    ("md", "# 03 - Environmental risk assessment\nUCI Algerian Forest Fires dataset (244 days, 2 regions, 2012)."),
-    ("code", SETUP),
-    ("code", "from src.risk_prediction import load_algerian, train, assess_risk, WEATHER, FWI\n"
-             "df = load_algerian(); print(df.shape); df.head()"),
-    ("md", "## Data quality\nOne malformed row (`14.6 9`) is repaired inside `load_algerian`. Missing values:"),
-    ("code", "print(df[WEATHER+FWI].isna().sum().sum())\ndf[WEATHER+FWI].describe().T.round(2)"),
-    ("code", "pd.crosstab(df.region, df.Classes, margins=True)"),
-    ("md", "## Train and compare models (5-fold CV on the training split, then held-out test)"),
-    ("code", "res = train()"),
-    ("code", "rows=[]\nfor fs, r in res['feature_sets'].items():\n    for n, v in r['models'].items():\n"
-             "        rows.append({'features':fs,'model':n,'cv_f1':v['cv_f1_mean'],'test_acc':v['test']['accuracy'],"
-             "'test_f1':v['test']['f1_fire'],'selected':n==r['selected']})\npd.DataFrame(rows).round(4)"),
-    ("code", "for f in ['feature_distributions','correlation_matrix','confusion_matrix_weather','feature_importance_weather',"
-             "'confusion_matrix_weather_fwi','feature_importance_weather_fwi']:\n"
-             "    display(Image(filename=f'outputs/environmental/{f}.png'))"),
-    ("md", "## Example predictions"),
-    ("code", "for v in [{'Temperature':38,'RH':30,'Ws':18,'Rain':0}, {'Temperature':26,'RH':80,'Ws':14,'Rain':5}]:\n"
-             "    r = assess_risk(v); print(v, '->', r['risk_category'], round(r['probability_fire_conditions'],3))"),
-])
-
-for name, n in [("01_dataset_exploration.ipynb", nb1), ("02_model_training_comparison.ipynb", nb2),
-                ("03_environmental_risk_assessment.ipynb", nb3)]:
+for name, n in [("01_dataset_exploration.ipynb", nb1), ("02_model_training_comparison.ipynb", nb2)]:
     nbf.write(n, NB / name)
 print("notebooks written")

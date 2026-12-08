@@ -2,14 +2,13 @@
 # On Apple-Silicon Macs and on Windows, "tensorflow" works on CPU out of the box.
 tensorflow>=2.20,<2.23      # tested 2.22.0 (keras 3.16.0 is installed with it)
 keras>=3.16                 # the saved .keras models need >=3.16 to load
-scikit-learn>=1.9           # tested 1.9.1; the saved .pkl models need >=1.9
+scikit-learn>=1.9           # tested 1.9.1; used by training and evaluation
 pandas>=2.2                 # tested 3.0.5
 numpy>=1.26                 # tested 2.5.3
 matplotlib>=3.9             # tested 3.11.2
 pillow>=10.0                # tested 13.0
 opencv-python-headless>=4.9 # tested 5.1
 streamlit==1.55.0          # pinned: the CSS is checked against this version
-joblib>=1.4
 tabulate>=0.9
 pytest>=8.0
 # notebooks (optional)

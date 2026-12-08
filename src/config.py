@@ -10,7 +10,6 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
 PROCESSED_IMG_DIR = PROCESSED_DIR / "images"
-ENV_DIR = DATA_DIR / "environmental"
 MODELS_DIR = ROOT / "models"
 CANDIDATES_DIR = MODELS_DIR / "candidates"
 OUTPUTS_DIR = ROOT / "outputs"
@@ -31,5 +30,3 @@ UAV_CLASS_MAP = {
     "evening_forest": ("Evening Forest condition", 0),
 }
 DEEPFIRE_CLASS_MAP = {"fire": 1, "nofire": 0}
-
-ENV_CSV = ENV_DIR / "Algerian_forest_fires_dataset_UPDATE.csv"

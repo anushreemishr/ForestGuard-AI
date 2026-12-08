@@ -1,46 +1,42 @@
 # 🌲 ForestGuard AI
 
-**Intelligent Forest Fire Detection and Environmental Risk Prediction System Using Deep Learning and Machine Learning**
+**Intelligent Forest Fire Detection System Using Deep Learning**
 
 *B.Tech CSE-AI final-year major project.* Every number in this README was produced by the code in this repository (`outputs/`, `models/model_config.json`) and inserted automatically by `scripts/render_docs.py`.
 
 ---
 
 ## 1. Introduction
-ForestGuard AI is a Streamlit application with three AI modules:
+ForestGuard AI is a Streamlit application that detects fire in forest images:
 
 | Module | Task | Technique | Result (independent test set) |
 |---|---|---|---|
 | A. Fire detection | Classify a forest image as **Fire / No Fire** | Transfer learning, best of 3 CNNs (**MobileNetV3Large**) | **98.60% accuracy**, 98.22% fire recall (1575 images) |
-| B. Environmental risk | Estimate how fire-conducive the weather is | Gradient Boosting (4 weather inputs) / Random Forest (+ FWI indices) on UCI Algerian Forest Fires | 85.25% / 98.36% accuracy |
-| C. Explainable AI | Show which pixels drove the decision | Grad-CAM on layer `activation_19` | Visual heatmap |
+| B. Explainable AI | Show which pixels drove the decision | Grad-CAM on layer `activation_19` | Visual heatmap |
 
-Image detection and environmental risk are **separate tasks**: detecting fire in an image does not predict future fires, and neither module predicts fire location, time or spread.
+Detecting fire in an image does not predict future fires, fire location, time or spread.
 
 ## 2. Problem statement
-Forest fires spread fast and are often detected late by patrols, watch-towers or coarse satellite products. We need (a) an automatic way to recognise visible fire in camera/drone images and (b) a quick indicator of whether weather conditions favour fire, both evaluated honestly on data the models have never seen.
+Forest fires spread fast and are often detected late by patrols, watch-towers or coarse satellite products. We need an automatic way to recognise visible fire in camera/drone images, evaluated honestly on data the model has never seen.
 
 ## 3. Objectives
 1. Build and compare pretrained CNNs for Fire / No Fire image classification.
 2. Prevent data leakage (near-duplicate drone frames) and evaluate on an independent test set.
 3. Target ≥ 90 % test accuracy, reported honestly.
-4. Train an ML model for environmental fire-risk assessment from real labelled data.
-5. Explain image predictions with Grad-CAM.
-6. Deliver a tested Streamlit dashboard.
+4. Explain image predictions with Grad-CAM.
+5. Deliver a tested Streamlit web app.
 
 ## 4. Features
-- Image upload (JPG/PNG/BMP/WEBP) or one-click held-out test samples, Fire / No Fire result, confidence, P(Fire), model name
-- Grad-CAM heatmap next to the input image
-- Risk assessment with basic weather or weather + Fire Weather Index components; Low / Moderate / High category, probability, contributing factors, input validation and extrapolation warnings
-- Model-performance page: comparison table, test metrics, confusion matrix, classification report, training curves, risk-model results and dataset EDA
-- About page with methodology, architecture diagrams, limitations and future scope
+- Image upload (JPG/PNG/BMP/WEBP), camera photo or one-click held-out test samples
+- Run scan button, Fire / No Fire result with confidence
+- Grad-CAM heatmap with download
+- Batch scan of up to 30 images with CSV download
 
 ## 5. Dataset sources
 | Dataset | Original source | Download | Licence |
 |---|---|---|---|
 | UAVs-FFDB: UAVs-based Forest Fire Detection Database (Mowla, Asadi, Tekeoglu, Masum, Rabie; *Data in Brief* 55, 2024, 110706) | Mendeley Data, doi:10.17632/5m98kvdkyt | https://data.mendeley.com/datasets/5m98kvdkyt/3 (folder "Original Image Dataset (Raw Images)") | CC BY 4.0 |
 | Dataset for Forest Fire Detection ("DeepFire", Khan et al.) | Mendeley Data, doi:10.17632/gjmr63rz2r.1 | https://data.mendeley.com/datasets/gjmr63rz2r/1 | CC BY 4.0 |
-| Algerian Forest Fires (F. Abid, 2019) | UCI ML Repository id 547, doi:10.24432/C5KW4N | https://archive.ics.uci.edu/dataset/547/algerian+forest+fires+dataset | CC BY 4.0 |
 | DS and DSX: Multi-Scenario Fire Classification Datasets with a Hard-Negative Confusor Challenge Set (Zhong, Liang, He, Yi, 2026) | Zenodo, doi:10.5281/zenodo.24358401 | https://zenodo.org/records/24358401 | CC BY 4.0 |
 | Wikimedia Commons photos: categories "Sunlight through trees", "Crepuscular rays (in forests)", "Wildfires", "Forest fires" and related | Wikimedia Commons | https://commons.wikimedia.org (per-file links in `docs/commons_attribution.md`) | per file: CC0 / public domain / CC BY / CC BY-SA |
 
@@ -57,7 +53,6 @@ Forest fires spread fast and are often detected late by patrols, watch-towers or
 
 Quality checks: 0 corrupted files, 14 byte-identical duplicates, 25,855 image pairs with embedding cosine similarity ≥ 0.95 (mostly consecutive drone frames).
 
-**Environmental:** 244 daily records (June-September 2012), Bejaia and Sidi-Bel Abbes regions of Algeria, 138 fire / 106 not fire. Features: Temperature (°C), RH (%), Ws (km/h), Rain (mm), FFMC, DMC, DC, ISI, BUI, FWI. Target `Classes` = whether a fire occurred that day. One malformed row (`14.6 9`) is repaired in code.
 
 ## 7. Technologies
 Python 3.13 · TensorFlow 2.22 / Keras 3.16 · scikit-learn 1.9 · Pandas · NumPy · OpenCV · Pillow · Matplotlib · Streamlit 1.68 · Joblib · pytest. CNNs trained on an NVIDIA GeForce RTX 2050 (4 GB) through WSL2 Ubuntu (TensorFlow has no GPU support on native Windows); inference times are measured on the CPU, and the app needs no GPU.
@@ -65,20 +60,17 @@ Python 3.13 · TensorFlow 2.22 / Keras 3.16 · scikit-learn 1.9 · Pandas · Num
 ## 8. Project structure
 ```
 ForestGuard-AI/
-├── app.py                         Streamlit dashboard (5 pages)
+├── app.py                         Streamlit web app (single page)
 ├── requirements.txt  README.md  .gitignore  .streamlit/config.toml
 ├── assets/samples/                8 held-out TEST images for the demo
 ├── data/
 │   ├── raw/                       downloaded datasets (re-create with scripts/download_data.py)
 │   ├── processed/                 splits.csv, inventory, 224x224 images
-│   └── environmental/             Algerian_forest_fires_dataset_UPDATE.csv
 ├── models/
 │   ├── best_forest_fire_model.keras   selected CNN
 │   ├── model_config.json              class map, input size, preprocessing, metrics
-│   ├── fire_risk_model.pkl            risk pipelines (both feature sets)
-│   ├── preprocessing_pipeline.pkl     fitted imputer + scaler of the default risk model
 │   └── candidates/<model>/            every trained CNN + results.json + predictions
-├── notebooks/                     01 dataset exploration · 02 model comparison · 03 risk assessment
+├── notebooks/                     01 dataset exploration · 02 model comparison
 ├── src/
 │   ├── config.py                  paths and constants
 │   ├── data_preprocessing.py      inventory, duplicates, leakage-safe split, EDA
@@ -86,14 +78,13 @@ ForestGuard-AI/
 │   ├── model_evaluation.py        metrics, comparison, selection, plots
 │   ├── fire_detection.py          image loading, preprocessing, prediction
 │   ├── gradcam.py                 Grad-CAM
-│   └── risk_prediction.py         environmental risk training + inference
 ├── scripts/                       download_data, make_diagrams, cross_dataset_experiment, build_notebooks, render_docs
-├── outputs/                       dataset_analysis/ model_comparison/ evaluation/ gradcam/ environmental/ testing/
+├── outputs/                       dataset_analysis/ model_comparison/ evaluation/ gradcam/ testing/
 ├── docs/                          architecture/workflow/data_flow/model_architecture.png, project_report.md,
 │                                  ppt_outline.md, viva_questions.md, testing_report.md, about.md
-└── tests/                         test_preprocessing / test_prediction / test_risk_assessment / test_app
+└── tests/                         test_preprocessing / test_prediction / test_app
 ```
-*Changes from the suggested structure:* `src/config.py` (one place for paths), `scripts/` (one-off utilities), `assets/samples/` (demo images), `models/candidates/` (all compared models), `tests/test_app.py` (app tests), `outputs/environmental/` and `outputs/testing/`.
+*Changes from the suggested structure:* `src/config.py` (one place for paths), `scripts/` (one-off utilities), `assets/samples/` (demo images), `models/candidates/` (all compared models), `tests/test_app.py` (app tests), `outputs/testing/`.
 
 ## 9. Model methodology
 1. **Leakage-safe split.** Near-duplicate images are grouped (flight-ordered evening frames in 10-second chunks; other images by average-linkage clustering of ImageNet embeddings, cosine distance 0.08; identical files forced together). A stratified *group* split (70/15/15) puts each group in exactly one split: 7,865 train / 1,574 validation / 1,575 test images, 8,570 groups. Splitting happens before any augmentation.
@@ -168,28 +159,6 @@ DSX is much harder than the main test set (small, distant fires and deliberate l
 
 Each step is a fully retrained model. Picking look-alikes by file name and mining the model's own mistakes removed most DSX false alarms but hardly moved the sunlit-forest photo, because the training data held almost no such scenes (only 1 of the 16 most similar no-fire training images showed a sun in the trees). A synthetic glare helped a little; real sunlight-through-trees photos fixed it. The price is visible in the last column: as the model became stricter about bright yellow light, it missed more small or faint fires on DSX.
 
-**Environmental risk model** (stratified 75/25 split; model chosen by 5-fold CV on the training part):
-
-*Basic weather (Temperature, RH, Ws, Rain)*
-
-| Model                          | 5-fold CV accuracy (train)   |   5-fold CV F1 | Test accuracy   | Test precision   | Test recall   | Test F1   |
-|:-------------------------------|:-----------------------------|---------------:|:----------------|:-----------------|:--------------|:----------|
-| Logistic Regression (baseline) | 0.8363 ± 0.0566              |         0.8574 | 78.69%          | 83.87%           | 76.47%        | 80.00%    |
-| Decision Tree                  | 0.8416 ± 0.0312              |         0.8608 | 80.33%          | 84.38%           | 79.41%        | 81.82%    |
-| Random Forest                  | 0.8470 ± 0.0501              |         0.8664 | 81.97%          | 82.86%           | 85.29%        | 84.06%    |
-| Gradient Boosting ✅ selected  | 0.8524 ± 0.0441              |         0.8734 | 85.25%          | 85.71%           | 88.24%        | 86.96%    |
-
-*Weather + FWI components*
-
-| Model                          | 5-fold CV accuracy (train)   |   5-fold CV F1 | Test accuracy   | Test precision   | Test recall   | Test F1   |
-|:-------------------------------|:-----------------------------|---------------:|:----------------|:-----------------|:--------------|:----------|
-| Logistic Regression (baseline) | 0.9563 ± 0.0217              |         0.9607 | 95.08%          | 96.97%           | 94.12%        | 95.52%    |
-| Decision Tree                  | 0.9782 ± 0.0109              |         0.9809 | 95.08%          | 96.97%           | 94.12%        | 95.52%    |
-| Random Forest ✅ selected      | 0.9782 ± 0.0109              |         0.9809 | 98.36%          | 97.14%           | 100.00%       | 98.55%    |
-| Gradient Boosting              | 0.9782 ± 0.0109              |         0.9809 | 96.72%          | 94.44%           | 100.00%       | 97.14%    |
-
-**Testing:** **43 of 43 automated tests passed, 0 failed** (pytest, run on 2026-12-08 10:38 UTC, 160 s). Details: [docs/testing_report.md](docs/testing_report.md).
-
 ## 12. Installation
 ```bash
 # 1. get the project folder, then:
@@ -207,7 +176,7 @@ streamlit run app.py               # open http://localhost:8501
 ```
 Re-run the whole pipeline (optional, ~1.5 h on a 4-core CPU):
 ```bash
-python scripts/download_data.py              # datasets -> data/raw, data/environmental
+python scripts/download_data.py              # datasets -> data/raw
 python -m src.data_preprocessing             # checks, grouping, split, EDA
 python scripts/add_ds_hard_negatives.py      # adds the DS hard negatives (needs data/downloads/DS.zip)
 python scripts/mine_ds_hard_negatives.py     # adds the DS no-fire images the trained model gets wrong
@@ -216,7 +185,6 @@ python -m src.model_training --arch MobileNetV3Large   # likewise EfficientNetB0
 python scripts/sunlight_fix_history.py --stage NAME=MODEL_PATH   # sunlit-forest check per fix step
 python scripts/dsx_challenge_eval.py         # hard-negative challenge test on DSX
 python -m src.model_evaluation               # comparison + best-model selection
-python -m src.risk_prediction --train        # environmental risk models
 python -m src.gradcam                        # Grad-CAM examples
 python scripts/cross_dataset_experiment.py   # optional robustness experiment
 python scripts/make_diagrams.py              # docs/*.png
@@ -229,22 +197,19 @@ python -m pytest tests -v                    # tests
 - No smoke-only, thermal, or real night-time wildfire images. Fire look-alikes (sunsets, glowing clouds, lights, sun through trees) were added as hard negatives, but the model still raises false alarms on some of them (see the DSX table) and misses some very small fires.
 - Reducing false alarms cost some fire recall on hard images: DSX missed fires rose while false alarms fell (see the sunlit-forest table). The user's sunlit-forest photo is only just below the threshold with the selected MobileNetV3Large (0.49); EfficientNetB0 is far more confident on it but slower.
 - Classification is image-level: no localisation, size estimation or spread prediction.
-- The risk model is trained on 244 days from Algeria (2012). Its probability describes similarity to recorded fire days and is not calibrated for other regions. FWI components must be supplied by the user (they need multi-day weather history).
 - Grad-CAM shows where the model looked; it does not prove correctness. All values in the app are user-provided, not live sensor data.
 
 ## 15. Future scope
-Smoke and fire localisation (YOLO / segmentation), thermal cameras, more diverse wildfire datasets, cross-dataset training, satellite hotspot integration (NASA FIRMS), live weather APIs with automatic FWI calculation, TensorFlow Lite deployment on drones/edge devices with SMS alerts, and local calibration with Indian forest-department data.
+Smoke and fire localisation (YOLO / segmentation), thermal cameras, more diverse wildfire datasets, cross-dataset training, satellite hotspot integration (NASA FIRMS), TensorFlow Lite deployment on drones/edge devices with SMS alerts, and local calibration with Indian forest-department data.
 
 ## References
 1. M. N. Mowla, D. Asadi, K. N. Tekeoglu, S. Masum, K. Rabie, "UAVs-FFDB: A high-resolution dataset for advancing forest fire detection and monitoring using unmanned aerial vehicles (UAVs)," *Data in Brief*, vol. 55, 110706, 2024. doi:10.1016/j.dib.2024.110706
 2. A. Khan, "Dataset for Forest Fire Detection," Mendeley Data, V1, 2020. doi:10.17632/gjmr63rz2r.1
-3. F. Abid, "Algerian Forest Fires," UCI Machine Learning Repository, 2019. doi:10.24432/C5KW4N
 4. M. Aarich, A. Rouijel, A. Amine, "Deep Learning Approaches for Forest Fires Detection and Prediction using satellite Images," *Procedia Computer Science*, vol. 251, pp. 758-763, 2024. doi:10.1016/j.procs.2024.11.181
 5. M. Tan, Q. V. Le, "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks," ICML 2019.
 6. K. He, X. Zhang, S. Ren, J. Sun, "Deep Residual Learning for Image Recognition," CVPR 2016.
 7. A. Howard et al., "Searching for MobileNetV3," ICCV 2019.
 8. G. Huang, Z. Liu, L. van der Maaten, K. Q. Weinberger, "Densely Connected Convolutional Networks," CVPR 2017.
 9. R. R. Selvaraju et al., "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization," ICCV 2017.
-10. C. E. Van Wagner, "Development and Structure of the Canadian Forest Fire Weather Index System," Canadian Forestry Service, Forestry Technical Report 35, 1987.
 11. Zhong, Liang, He, Yi, "DS and DSX: Multi-Scenario Fire Classification Datasets with a Hard-Negative Confusor Challenge Set," Zenodo, 2026. doi:10.5281/zenodo.24358401
 12. Wikimedia Commons contributors, photos listed with author and license in `docs/commons_attribution.md`.

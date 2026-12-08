@@ -5,7 +5,6 @@ Run from the project root:  python scripts/download_data.py
 Sources (all CC BY 4.0):
   * UAVs-FFDB (raw images)  https://data.mendeley.com/datasets/5m98kvdkyt/3
   * DeepFire                https://data.mendeley.com/datasets/gjmr63rz2r/1
-  * Algerian Forest Fires   https://archive.ics.uci.edu/dataset/547/algerian+forest+fires+dataset
 
 If an automatic download fails (Mendeley sometimes changes its storage links), open the
 pages above in a browser, download the files manually and put them in data/downloads/
@@ -42,8 +41,6 @@ FILES = {  # name: (urls to try, sha256 or None, destination)
     "deepfire_Dataset.rar": ([S3 + "cb5ff1a4-0ed1-4258-ab7a-baa97c1f58c2",
                               MENDELEY + "gjmr63rz2r/files/2d2c5b94-dc78-4859-8063-0d27e013578b/file_downloaded"],
                              None, "raw/deepfire"),
-    "algerian_forest_fires.zip": (["https://archive.ics.uci.edu/static/public/547/algerian+forest+fires+dataset.zip"],
-                                  "9a8b34893cd99a91e0d04a1220356c48dcb2a4aa9767113bd6f26ed03b71b7b8", "environmental"),
 }
 
 
