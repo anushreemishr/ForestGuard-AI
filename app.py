@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import json
 from pathlib import Path
 
 import streamlit as st
@@ -14,7 +15,7 @@ from PIL import Image
 from src import config as C
 from src import ui
 
-st.set_page_config(page_title="ForestGuard AI", page_icon="🌲", layout="wide")
+st.set_page_config(page_title="ForestGuard AI", page_icon=ui.favicon(), layout="wide")
 
 SAMPLES_DIR = C.ROOT / "assets" / "samples"
 
@@ -34,15 +35,25 @@ def analyse(source: bytes):
     return pred, overlay
 
 
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+model_cfg = read_json(C.MODELS_DIR / "model_config.json")
+data_sum = read_json(C.OUTPUTS_DIR / "dataset_analysis" / "dataset_summary.json")
+
 ui.inject_css()
-ui.hero()
+ui.header()
+ui.figures(model_cfg["test_metrics"], data_sum["total_images"])
+ui.section("scan", "Scan an image",
+           "Add a photo, run the scan, and read the verdict with a heatmap of what the model looked at.")
 
 left, right = st.columns(2, gap="medium")
 
 # --------------------------------------------------------------------------- choose an image
 source, name = None, None
 with left, st.container(key="input_panel"):
-    st.subheader("Your image")
+    st.subheader("Image")
     mode = st.segmented_control("Image source", ["Upload", "Samples", "Camera"], default="Upload", key="mode",
                                 label_visibility="collapsed")
     if mode == "Samples":
@@ -76,7 +87,7 @@ with left, st.container(key="input_panel"):
 
 # --------------------------------------------------------------------------- result
 with right, st.container(key="result_panel"):
-    st.subheader("Scan result")
+    st.subheader("Result")
     if digest is None or st.session_state.get("scanned") != digest:
         ui.empty_result("Ready to scan" if digest else "No image yet",
                         "Press Run scan to check this image." if digest
@@ -97,4 +108,7 @@ with right, st.container(key="result_panel"):
         st.download_button("Download heatmap", buf.getvalue(), f"gradcam_{Path(name).stem}.png",
                            "image/png", use_container_width=True)
 
-ui.steps()
+ui.how_it_works()
+ui.test_results(model_cfg)
+ui.limits()
+ui.footer()

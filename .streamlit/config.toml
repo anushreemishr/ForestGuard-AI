@@ -1,13 +1,13 @@
 [theme]
 base = "light"
-primaryColor = "#b0431d"
-backgroundColor = "#d9ded5"
-secondaryBackgroundColor = "#eaede6"
-textColor = "#1c2a24"
-borderColor = "#bcc4b6"
-baseRadius = "8px"
-font = "'Public Sans':https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap"
-headingFont = "'Bricolage Grotesque':https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&display=swap"
+primaryColor = "#bf4a1f"
+backgroundColor = "#ecede7"
+secondaryBackgroundColor = "#f4f4f0"
+textColor = "#18231e"
+borderColor = "#d5d6cf"
+baseRadius = "4px"
+font = "'Source Sans 3':https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
+headingFont = "'Archivo':https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&display=swap"
 
 [server]
 maxUploadSize = 20
