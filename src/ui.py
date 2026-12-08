@@ -76,8 +76,20 @@ header[data-testid="stHeader"] {display: none;}
 [data-testid="stImage"] img {border-radius: 4px;}
 
 .foot {background: #14231d; color: #aebbb3; margin-top: 56px; font-size: .9rem;}
-.foot .wrap {padding-top: 34px; padding-bottom: 34px; display: flex; justify-content: space-between; gap: 24px;
-       flex-wrap: wrap;}
+.foot .wrap {padding-top: 34px; padding-bottom: 34px; text-align: center;}
+.disclaimer {text-align: center; font-size: .8rem; color: #6b756f; border-top: 1px solid #e2e3dc; padding-top: 10px;
+       margin-bottom: 1rem;}
+.tally {display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px;}
+.tally div {border: 1px solid #d5d6cf; border-top: 4px solid var(--tone, #14231d); border-radius: 4px; padding: 10px 12px;
+       font-size: .85rem; color: #5a655f;}
+.tally b {display: block; font: 700 1.5rem Archivo, sans-serif; color: #14231d;}
+.batch {max-height: 420px; overflow-y: auto; margin-bottom: 1rem;}
+.batch .item {display: flex; align-items: center; gap: 12px; padding: 8px 4px; border-bottom: 1px solid #e6e7e0;}
+.batch img, .batch .none {flex: none; width: 62px; height: 46px; object-fit: cover; border-radius: 3px;
+       background: #e6e7e0;}
+.batch .file {flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem;}
+.batch .out {text-align: right; font-size: .82rem; color: #5a655f;}
+.batch .out b {display: block; font-size: .95rem; color: var(--tone, #5a655f);}
 
 @media (max-width: 820px) {
   .hero .wrap {padding-top: 40px; padding-bottom: 116px;}
@@ -127,9 +139,35 @@ def verdict(pred: dict) -> None:
           f'<div class="track"><span style="width:{pred["confidence"]:.1%}"></span></div></div>')
 
 
+def disclaimer() -> None:
+    _html('<div class="disclaimer">Results can be wrong.</div>')
+
+
+def batch_results(rows: list[tuple[str, bytes, dict | None]]) -> None:
+    """Totals and one line per image; fire images are listed first."""
+    fires = sum(1 for *_, p in rows if p and p["label"] == "Fire")
+    clear = sum(1 for *_, p in rows if p and p["label"] != "Fire")
+    items = []
+    for name, data, pred in sorted(rows, key=lambda r: not (r[2] and r[2]["label"] == "Fire")):
+        if pred is None:
+            picture, tone, verdict_text, detail = '<span class="none"></span>', "", "Could not read", ""
+        else:
+            with Image.open(io.BytesIO(data)) as im:
+                small = ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (124, 92))
+            buf = io.BytesIO()
+            small.save(buf, "JPEG", quality=75)
+            picture = f'<img src="data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode()}" alt="">'
+            fire = pred["label"] == "Fire"
+            tone, verdict_text = ("fire", "Fire") if fire else ("safe", "No fire")
+            detail = f'{pred["confidence"]:.1%} confidence'
+        items.append(f'<div class="item {tone}">{picture}<span class="file" title="{escape(name)}">{escape(name)}</span>'
+                     f'<span class="out"><b>{verdict_text}</b>{detail}</span></div>')
+    _html(f'<div class="tally"><div><b>{len(rows)}</b>Images</div><div class="fire"><b>{fires}</b>Fire</div>'
+          f'<div class="safe"><b>{clear}</b>No fire</div></div><div class="batch">{"".join(items)}</div>')
+
+
 def footer() -> None:
-    _html('<div class="band foot"><div class="wrap"><span>ForestGuard AI</span>'
-          '<span>Results can be wrong.</span></div></div>')
+    _html('<div class="band foot"><div class="wrap">ForestGuard AI</div></div>')
 
 
 @st.cache_data(show_spinner=False)
