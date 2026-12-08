@@ -1,10 +1,7 @@
 """Application tests with Streamlit's headless AppTest runner."""
-import pytest
 from streamlit.testing.v1 import AppTest
 
 from src import config as C
-
-PAGES = ["Overview", "Detect fire", "Weather risk", "Performance", "About"]
 
 
 def _app():
@@ -13,39 +10,27 @@ def _app():
     return at
 
 
+def _shows(at, text):
+    return any(text in m.value for m in at.markdown)
+
+
 def test_app_starts():
     at = _app()
     assert not at.exception
-    assert any("ForestGuard AI" in m.value for m in at.markdown)
+    assert _shows(at, "ForestGuard AI")
+    assert at.button(key="run").disabled   # nothing to scan yet
 
 
-@pytest.mark.parametrize("page", PAGES)
-def test_navigation(page):
+def test_result_only_after_run_scan():
     at = _app()
-    at.radio[0].set_value(page).run()
+    at.session_state["sample"] = "test_deepfire_fire_1.jpg"
+    at.session_state["mode"] = "Samples"
+    at.run()
     assert not at.exception
-
-
-def test_detection_with_sample_image():
-    at = _app()
-    at.radio[0].set_value("Detect fire").run()
-    at.button(key="thumb_0").click().run()
+    assert not _shows(at, 'class="verdict')
+    at.button(key="run").click().run()
     assert not at.exception
-    assert any(("Fire" in m.value and "Confidence" in m.value) for m in at.markdown)
+    assert _shows(at, "Fire detected")
 
-
-def test_risk_assessment_flow():
-    at = _app()
-    at.radio[0].set_value("Weather risk").run()
-    at.button[0].click().run()     # form submit with default values
-    assert not at.exception
-    assert any("risk" in m.value and "Probability" in m.value for m in at.markdown)
-
-
-def test_risk_invalid_input_shows_error():
-    at = _app()
-    at.radio[0].set_value("Weather risk").run()
-    at.number_input[1].set_value(150.0)   # relative humidity cannot exceed 100 %
-    at.button[0].click().run()
-    assert not at.exception
-    assert any("Invalid input" in e.value for e in at.error)
+    at.button(key="thumb_2").click().run()   # another image: old result is cleared
+    assert not _shows(at, 'class="verdict')

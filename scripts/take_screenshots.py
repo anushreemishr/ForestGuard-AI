@@ -26,33 +26,16 @@ def wait_idle(page, extra=1.5):
     page.wait_for_timeout(int(extra * 1000))
 
 
-def nav(page, label):
-    page.get_by_text(label, exact=True).first.click()
-    wait_idle(page)
-
-
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=chrome) if chrome else p.chromium.launch()
     page = b.new_page(viewport={"width": 1440, "height": 1150}, device_scale_factor=1)
     page.goto(URL); wait_idle(page, 3)
     page.screenshot(path=str(OUT / "01_home.png"), full_page=True)
-
-    nav(page, "Detect fire"); wait_idle(page, 4)
-    page.get_by_role("button", name="test_deepfire_fire_2").click(); wait_idle(page, 4)
-    page.screenshot(path=str(OUT / "02_detection_fire.png"), full_page=True)
-    page.get_by_role("button", name="test_uavsffdb_nofire_1").click(); wait_idle(page, 4)
-    page.screenshot(path=str(OUT / "03_detection_nofire.png"), full_page=True)
-
-    nav(page, "Weather risk")
-    inputs = page.locator('[data-testid="stNumberInput"] input')
-    for i, v in enumerate(["38", "28", "20", "0"]):
-        inputs.nth(i).fill(v)
-    page.get_by_role("button", name="Assess risk").click(); wait_idle(page, 2)
-    page.screenshot(path=str(OUT / "04_risk_high.png"), full_page=True)
-
-    nav(page, "Performance"); wait_idle(page, 3)
-    page.screenshot(path=str(OUT / "05_performance.png"), full_page=False)
-    nav(page, "About")
-    page.screenshot(path=str(OUT / "06_about.png"), full_page=False)
+    page.get_by_text("Samples", exact=True).click(); wait_idle(page)
+    for sample, shot in [("test_deepfire_fire_2", "02_detection_fire"),
+                         ("test_uavsffdb_nofire_1", "03_detection_nofire")]:
+        page.get_by_role("button", name=sample).click(); wait_idle(page)
+        page.get_by_role("button", name="Run scan").click(); wait_idle(page, 4)
+        page.screenshot(path=str(OUT / f"{shot}.png"), full_page=True)
     b.close()
 print("screenshots in", OUT)
