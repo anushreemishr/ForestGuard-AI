@@ -1,0 +1,43 @@
+{
+  "baseline": {
+    "description": "UAVs-FFDB + DeepFire only",
+    "user_photo_p_fire": 0.9728955030441284,
+    "user_photo_label": "Fire",
+    "dsx_accuracy": 0.618,
+    "dsx_false_alarms": 122,
+    "dsx_missed_fires": 69
+  },
+  "ds_subset": {
+    "description": "+ DS hard negatives picked by file name",
+    "user_photo_p_fire": 0.9506250619888306,
+    "user_photo_label": "Fire",
+    "dsx_accuracy": 0.908,
+    "dsx_false_alarms": 22,
+    "dsx_missed_fires": 24
+  },
+  "mined": {
+    "description": "+ DS no-fire images the model called fire (mining)",
+    "user_photo_p_fire": 0.8626742959022522,
+    "user_photo_label": "Fire",
+    "dsx_accuracy": 0.912,
+    "dsx_false_alarms": 13,
+    "dsx_missed_fires": 31
+  },
+  "glare": {
+    "description": "+ synthetic sun-glare augmentation",
+    "user_photo_p_fire": 0.76424754,
+    "user_photo_label": "Fire",
+    "model_file_kept": false,
+    "dsx_accuracy": 0.91,
+    "dsx_false_alarms": 12,
+    "dsx_missed_fires": 33
+  },
+  "commons": {
+    "description": "+ real sunlight-through-trees photos (Wikimedia Commons)",
+    "user_photo_p_fire": 0.4903660714626312,
+    "user_photo_label": "No Fire",
+    "dsx_accuracy": 0.912,
+    "dsx_false_alarms": 12,
+    "dsx_missed_fires": 32
+  }
+}

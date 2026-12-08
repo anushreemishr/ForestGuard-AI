@@ -1,0 +1,68 @@
+{
+  "dataset": "DSX hard-negative challenge set (Zenodo 10.5281/zenodo.24358401, CC BY 4.0)",
+  "model": "models\\candidates\\EfficientNetB0\\model.keras",
+  "architecture": "EfficientNetB0",
+  "tag": "commons_EfficientNetB0",
+  "metrics": {
+    "n": 500,
+    "accuracy": 0.928,
+    "precision_fire": 0.9612068965517241,
+    "recall_fire": 0.892,
+    "f1_fire": 0.9253112033195021,
+    "precision_macro": 0.9302303139475039,
+    "recall_macro": 0.9279999999999999,
+    "f1_macro": 0.9279065669107163,
+    "roc_auc": 0.9757600000000001,
+    "confusion_matrix": [
+      [
+        241,
+        9
+      ],
+      [
+        27,
+        223
+      ]
+    ],
+    "false_negatives_missed_fires": 27,
+    "false_positives_false_alarms": 9,
+    "classification_report": "              precision    recall  f1-score   support\n\n     No Fire     0.8993    0.9640    0.9305       250\n        Fire     0.9612    0.8920    0.9253       250\n\n    accuracy                         0.9280       500\n   macro avg     0.9302    0.9280    0.9279       500\nweighted avg     0.9302    0.9280    0.9279       500\n"
+  },
+  "false_alarms": [
+    {
+      "file": "sun_set218.jpg",
+      "p_fire": 0.9898054003715515
+    },
+    {
+      "file": "u=2450415392,567744612&fm=26&gp=0.jpg",
+      "p_fire": 0.9004363417625427
+    },
+    {
+      "file": "fire_cloud252.jpg",
+      "p_fire": 0.8983993530273438
+    },
+    {
+      "file": "u=2273668896,137648546&fm=26&gp=0.jpg",
+      "p_fire": 0.8401910662651062
+    },
+    {
+      "file": "u=229373409,1705654570&fm=26&gp=0.jpg",
+      "p_fire": 0.7269815802574158
+    },
+    {
+      "file": "sun_rise207.jpg",
+      "p_fire": 0.5938703417778015
+    },
+    {
+      "file": "6465565.jpg",
+      "p_fire": 0.5410888195037842
+    },
+    {
+      "file": "sun_set505.jpg",
+      "p_fire": 0.5373218059539795
+    },
+    {
+      "file": "fire_cloud286.jpg",
+      "p_fire": 0.5170869827270508
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "total_images": 11014,
+  "fire": 5493,
+  "no_fire": 5521,
+  "imbalance_ratio_fire_to_nofire": 0.995,
+  "by_source": {
+    "UAVs-FFDB": {
+      "fire": 1145,
+      "no_fire": 498
+    },
+    "DeepFire": {
+      "fire": 950,
+      "no_fire": 950
+    },
+    "DS": {
+      "fire": 3198,
+      "no_fire": 3112
+    },
+    "Commons": {
+      "fire": 200,
+      "no_fire": 961
+    }
+  },
+  "by_split": {
+    "train": {
+      "fire": 3921,
+      "no_fire": 3944
+    },
+    "val": {
+      "fire": 785,
+      "no_fire": 789
+    },
+    "test": {
+      "fire": 787,
+      "no_fire": 788
+    }
+  },
+  "width_range": [
+    218,
+    640
+  ],
+  "height_range": [
+    71,
+    1084
+  ],
+  "modes": {
+    "RGB": 10501,
+    "RGBA": 495,
+    "L": 18
+  },
+  "corrupted_images": 0,
+  "exact_duplicates": 14,
+  "near_duplicate_pairs_cos_ge_0_95": 25855,
+  "n_groups": 8570,
+  "largest_group": 124
+}

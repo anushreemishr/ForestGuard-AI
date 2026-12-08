@@ -1,0 +1,35 @@
+{
+  "nofire_downloaded": 961,
+  "fire_downloaded": 541,
+  "corrupted": 0,
+  "fire_photos_dropped_no_visible_fire": 335,
+  "nofire_photos_called_fire_by_current_model": 36,
+  "removed_overlap_with_DSX_existing_or_user_checks": 6,
+  "added": 1161,
+  "added_by_split_and_label": {
+    "test_no_fire": 137,
+    "test_fire": 29,
+    "train_no_fire": 687,
+    "train_fire": 142,
+    "val_no_fire": 137,
+    "val_fire": 29
+  },
+  "licenses": {
+    "CC BY-SA 4.0": 427,
+    "Public domain": 183,
+    "CC BY-SA 3.0": 180,
+    "CC BY 2.0": 102,
+    "CC BY-SA 2.0": 79,
+    "CC0": 70,
+    "CC BY 4.0": 51,
+    "CC BY 3.0": 49,
+    "CC BY 2.5": 6,
+    "CC BY-SA 2.5": 5,
+    "CC BY-SA 3.0 at": 4,
+    "CC BY-SA 3.0 es": 2,
+    "CC BY-SA 3.0 pl": 1,
+    "CC BY 3.0 us": 1,
+    "CC BY-SA 3.0 igo": 1
+  },
+  "total_images_now": 11014
+}

@@ -1,0 +1,67 @@
+Best model: MobileNetV3Large
+
+INDEPENDENT TEST SET
+              precision    recall  f1-score   support
+
+     No Fire     0.9824    0.9898    0.9861       788
+        Fire     0.9898    0.9822    0.9860       787
+
+    accuracy                         0.9860      1575
+   macro avg     0.9861    0.9860    0.9860      1575
+weighted avg     0.9861    0.9860    0.9860      1575
+
+
+Test subset: Commons
+              precision    recall  f1-score   support
+
+     No Fire     0.9926    0.9854    0.9890       137
+        Fire     0.9333    0.9655    0.9492        29
+
+    accuracy                         0.9819       166
+   macro avg     0.9630    0.9755    0.9691       166
+weighted avg     0.9823    0.9819    0.9820       166
+
+
+Test subset: DS
+              precision    recall  f1-score   support
+
+     No Fire     0.9712    0.9865    0.9788       444
+        Fire     0.9867    0.9716    0.9791       458
+
+    accuracy                         0.9789       902
+   macro avg     0.9789    0.9791    0.9789       902
+weighted avg     0.9791    0.9789    0.9789       902
+
+
+Test subset: DeepFire
+              precision    recall  f1-score   support
+
+     No Fire     1.0000    1.0000    1.0000       136
+        Fire     1.0000    1.0000    1.0000       136
+
+    accuracy                         1.0000       272
+   macro avg     1.0000    1.0000    1.0000       272
+weighted avg     1.0000    1.0000    1.0000       272
+
+
+Test subset: UAVs-FFDB
+              precision    recall  f1-score   support
+
+     No Fire     1.0000    1.0000    1.0000        71
+        Fire     1.0000    1.0000    1.0000       164
+
+    accuracy                         1.0000       235
+   macro avg     1.0000    1.0000    1.0000       235
+weighted avg     1.0000    1.0000    1.0000       235
+
+
+VALIDATION SET (used for model selection)
+              precision    recall  f1-score   support
+
+     No Fire     0.9758    0.9721    0.9740       789
+        Fire     0.9721    0.9758    0.9739       785
+
+    accuracy                         0.9740      1574
+   macro avg     0.9740    0.9740    0.9740      1574
+weighted avg     0.9740    0.9740    0.9740      1574
+

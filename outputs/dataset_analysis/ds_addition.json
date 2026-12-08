@@ -1,0 +1,36 @@
+{
+  "picked_fire_like_nofire": 1930,
+  "picked_ordinary_nofire": 600,
+  "picked_fire": 2530,
+  "corrupted": 0,
+  "duplicate_files_inside_DS_subset": 26,
+  "removed_overlap_with_DSX": 207,
+  "removed_overlap_with_existing_images": 0,
+  "added": 4827,
+  "added_by_split_and_label": {
+    "test_no_fire": 333,
+    "test_fire": 357,
+    "train_no_fire": 1666,
+    "train_fire": 1781,
+    "val_no_fire": 333,
+    "val_fire": 357
+  },
+  "fire_like_categories_added": {
+    "sun_set": 580,
+    "红色跑车": 265,
+    "sun_rise": 231,
+    "fire_cloud": 230,
+    "nofire": 210,
+    "夕阳晚霞": 188,
+    "Phantom3_Pro_Sunrise": 183,
+    "other": 50,
+    "Europe_forest": 39,
+    "晚霞下的森林": 31,
+    "FOREST_S": 27,
+    "晚霞": 25,
+    "forests of Costa Rica": 20,
+    "张家界国家森林": 19,
+    "大兴安岭原始森林": 19
+  },
+  "total_images_now": 8370
+}

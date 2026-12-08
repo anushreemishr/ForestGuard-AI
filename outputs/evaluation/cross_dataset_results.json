@@ -1,0 +1,106 @@
+{
+  "architecture": "EfficientNetB0",
+  "note": "stage-1 (frozen backbone) training only; other-dataset scores use every image of that dataset",
+  "results": [
+    {
+      "train_on": "DeepFire",
+      "test_on": "UAVs-FFDB",
+      "same_dataset_test": {
+        "n": 272,
+        "accuracy": 0.9889705882352942,
+        "precision_fire": 0.9854014598540146,
+        "recall_fire": 0.9926470588235294,
+        "f1_fire": 0.989010989010989,
+        "precision_macro": 0.9889970262233037,
+        "recall_macro": 0.9889705882352942,
+        "f1_macro": 0.988970439154941,
+        "roc_auc": 0.9997296712802768,
+        "confusion_matrix": [
+          [
+            134,
+            2
+          ],
+          [
+            1,
+            135
+          ]
+        ],
+        "false_negatives_missed_fires": 1,
+        "false_positives_false_alarms": 2
+      },
+      "other_dataset_all_images": {
+        "n": 1643,
+        "accuracy": 0.8934875228241023,
+        "precision_fire": 0.9152397260273972,
+        "recall_fire": 0.9336244541484716,
+        "f1_fire": 0.924340683095547,
+        "precision_macro": 0.8776198630136987,
+        "recall_macro": 0.86741463671279,
+        "f1_macro": 0.8722422839938166,
+        "roc_auc": 0.954099366899914,
+        "confusion_matrix": [
+          [
+            399,
+            99
+          ],
+          [
+            76,
+            1069
+          ]
+        ],
+        "false_negatives_missed_fires": 76,
+        "false_positives_false_alarms": 99
+      }
+    },
+    {
+      "train_on": "UAVs-FFDB",
+      "test_on": "DeepFire",
+      "same_dataset_test": {
+        "n": 235,
+        "accuracy": 1.0,
+        "precision_fire": 1.0,
+        "recall_fire": 1.0,
+        "f1_fire": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            71,
+            0
+          ],
+          [
+            0,
+            164
+          ]
+        ],
+        "false_negatives_missed_fires": 0,
+        "false_positives_false_alarms": 0
+      },
+      "other_dataset_all_images": {
+        "n": 1900,
+        "accuracy": 0.7231578947368421,
+        "precision_fire": 0.9753363228699552,
+        "recall_fire": 0.45789473684210524,
+        "f1_fire": 0.6232091690544412,
+        "precision_macro": 0.8105704998118689,
+        "recall_macro": 0.7231578947368421,
+        "f1_macro": 0.7022035861911141,
+        "roc_auc": 0.8708254847645429,
+        "confusion_matrix": [
+          [
+            939,
+            11
+          ],
+          [
+            515,
+            435
+          ]
+        ],
+        "false_negatives_missed_fires": 515,
+        "false_positives_false_alarms": 11
+      }
+    }
+  ]
+}

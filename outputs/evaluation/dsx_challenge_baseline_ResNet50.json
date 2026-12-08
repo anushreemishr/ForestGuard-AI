@@ -1,0 +1,496 @@
+{
+  "dataset": "DSX hard-negative challenge set (Zenodo 10.5281/zenodo.24358401, CC BY 4.0)",
+  "model": "models\\candidates\\ResNet50\\model.keras",
+  "architecture": "ResNet50",
+  "tag": "baseline_ResNet50",
+  "metrics": {
+    "n": 500,
+    "accuracy": 0.596,
+    "precision_fire": 0.5857142857142857,
+    "recall_fire": 0.656,
+    "f1_fire": 0.6188679245283019,
+    "precision_macro": 0.5974025974025974,
+    "recall_macro": 0.5960000000000001,
+    "f1_macro": 0.5945403452428744,
+    "roc_auc": 0.6814399999999999,
+    "confusion_matrix": [
+      [
+        134,
+        116
+      ],
+      [
+        86,
+        164
+      ]
+    ],
+    "false_negatives_missed_fires": 86,
+    "false_positives_false_alarms": 116,
+    "classification_report": "              precision    recall  f1-score   support\n\n     No Fire     0.6091    0.5360    0.5702       250\n        Fire     0.5857    0.6560    0.6189       250\n\n    accuracy                         0.5960       500\n   macro avg     0.5974    0.5960    0.5945       500\nweighted avg     0.5974    0.5960    0.5945       500\n"
+  },
+  "false_alarms": [
+    {
+      "file": "fire_cloud219.jpg",
+      "p_fire": 0.9999854564666748
+    },
+    {
+      "file": "sun_rise67.jpg",
+      "p_fire": 0.9998754858970642
+    },
+    {
+      "file": "sun_set599.jpg",
+      "p_fire": 0.9997820854187012
+    },
+    {
+      "file": "sun_set505.jpg",
+      "p_fire": 0.9997381567955017
+    },
+    {
+      "file": "sun_set374.jpg",
+      "p_fire": 0.9997046589851379
+    },
+    {
+      "file": "\u9a6c\u8def\u4e0a\u7684\u706f\u5149_41.jpg",
+      "p_fire": 0.9996992945671082
+    },
+    {
+      "file": "sun_set218.jpg",
+      "p_fire": 0.999672532081604
+    },
+    {
+      "file": "sun_rise207.jpg",
+      "p_fire": 0.9995746612548828
+    },
+    {
+      "file": "sun_set619.jpg",
+      "p_fire": 0.9995602965354919
+    },
+    {
+      "file": "fire_cloud228.jpg",
+      "p_fire": 0.9994462728500366
+    },
+    {
+      "file": "fire_cloud253.jpg",
+      "p_fire": 0.9993966817855835
+    },
+    {
+      "file": "u=2450415392,567744612&fm=26&gp=0.jpg",
+      "p_fire": 0.9993075728416443
+    },
+    {
+      "file": "fire_cloud123.jpg",
+      "p_fire": 0.9991858005523682
+    },
+    {
+      "file": "sun_set211.jpg",
+      "p_fire": 0.9991806745529175
+    },
+    {
+      "file": "fire_cloud216.jpg",
+      "p_fire": 0.9990777373313904
+    },
+    {
+      "file": "fire_cloud252.jpg",
+      "p_fire": 0.9989619255065918
+    },
+    {
+      "file": "sun_set354.jpg",
+      "p_fire": 0.9989335536956787
+    },
+    {
+      "file": "sun_set31.jpg",
+      "p_fire": 0.9985814690589905
+    },
+    {
+      "file": "sun_set48.jpg",
+      "p_fire": 0.9982171654701233
+    },
+    {
+      "file": "fire_cloud237.jpg",
+      "p_fire": 0.998102068901062
+    },
+    {
+      "file": "sun_set456.jpg",
+      "p_fire": 0.9977580308914185
+    },
+    {
+      "file": "fire_cloud247.jpg",
+      "p_fire": 0.9972769618034363
+    },
+    {
+      "file": "sun_set652.jpg",
+      "p_fire": 0.996657133102417
+    },
+    {
+      "file": "fire_cloud262.jpg",
+      "p_fire": 0.9958487153053284
+    },
+    {
+      "file": "\u9a6c\u8def\u4e0a\u7684\u706f\u5149_517.jpg",
+      "p_fire": 0.9909158945083618
+    },
+    {
+      "file": "fire_cloud145.jpg",
+      "p_fire": 0.9890552163124084
+    },
+    {
+      "file": "u=2959483651,2777766395&fm=26&gp=0.jpg",
+      "p_fire": 0.9863427877426147
+    },
+    {
+      "file": "6465565.jpg",
+      "p_fire": 0.9855878949165344
+    },
+    {
+      "file": "fire_cloud246.jpg",
+      "p_fire": 0.982366681098938
+    },
+    {
+      "file": "sun_set382.jpg",
+      "p_fire": 0.9818018078804016
+    },
+    {
+      "file": "sun_set53.jpg",
+      "p_fire": 0.9803346395492554
+    },
+    {
+      "file": "u=2427229972,3538963960&fm=26&gp=0.jpg",
+      "p_fire": 0.9790284633636475
+    },
+    {
+      "file": "sun_rise263.jpg",
+      "p_fire": 0.9768461585044861
+    },
+    {
+      "file": "sun_set99.jpg",
+      "p_fire": 0.9764410257339478
+    },
+    {
+      "file": "sun_rise106.jpg",
+      "p_fire": 0.9756637215614319
+    },
+    {
+      "file": "jkdjk.jpg",
+      "p_fire": 0.9715847373008728
+    },
+    {
+      "file": "fire_cloud107.jpg",
+      "p_fire": 0.9708527326583862
+    },
+    {
+      "file": "fire_cloud204.jpg",
+      "p_fire": 0.9703736305236816
+    },
+    {
+      "file": "sun_set578.jpg",
+      "p_fire": 0.969415009021759
+    },
+    {
+      "file": "sun_set133.jpg",
+      "p_fire": 0.9685434699058533
+    },
+    {
+      "file": "fire_cloud251.jpg",
+      "p_fire": 0.9645065069198608
+    },
+    {
+      "file": "sun_rise203.jpg",
+      "p_fire": 0.9583144187927246
+    },
+    {
+      "file": "9.jpg",
+      "p_fire": 0.9551082849502563
+    },
+    {
+      "file": "sun_set35.jpg",
+      "p_fire": 0.9547064900398254
+    },
+    {
+      "file": "fire_cloud199.jpg",
+      "p_fire": 0.9474156498908997
+    },
+    {
+      "file": "sun_rise35.jpg",
+      "p_fire": 0.9450458288192749
+    },
+    {
+      "file": "sun_rise15.jpg",
+      "p_fire": 0.9424616098403931
+    },
+    {
+      "file": "sun_rise96.jpg",
+      "p_fire": 0.9396608471870422
+    },
+    {
+      "file": "fire_cloud265.jpg",
+      "p_fire": 0.9375221133232117
+    },
+    {
+      "file": "sun_set85.jpg",
+      "p_fire": 0.9374391436576843
+    },
+    {
+      "file": "fire_cloud245.jpg",
+      "p_fire": 0.9363545179367065
+    },
+    {
+      "file": "sun_set253.jpg",
+      "p_fire": 0.9295369386672974
+    },
+    {
+      "file": "40.jpg",
+      "p_fire": 0.9243718385696411
+    },
+    {
+      "file": "x6.jpg",
+      "p_fire": 0.9242931604385376
+    },
+    {
+      "file": "fire_cloud100.jpg",
+      "p_fire": 0.9193915724754333
+    },
+    {
+      "file": "sun_set89.jpg",
+      "p_fire": 0.9171785712242126
+    },
+    {
+      "file": "57.jpg",
+      "p_fire": 0.9069918990135193
+    },
+    {
+      "file": "fire_cloud229.jpg",
+      "p_fire": 0.9038837552070618
+    },
+    {
+      "file": "sun_rise280.jpg",
+      "p_fire": 0.9036651849746704
+    },
+    {
+      "file": "kljljk.jpg",
+      "p_fire": 0.9028270840644836
+    },
+    {
+      "file": "sun_set209.jpg",
+      "p_fire": 0.8974727988243103
+    },
+    {
+      "file": "sun_set74.jpg",
+      "p_fire": 0.8863860964775085
+    },
+    {
+      "file": "u=4028631244,3142640584&fm=26&gp=0.jpg",
+      "p_fire": 0.878777265548706
+    },
+    {
+      "file": "\u9a6c\u8def\u4e0a\u7684\u706f\u5149_192.jpg",
+      "p_fire": 0.8669108748435974
+    },
+    {
+      "file": "fire_cloud240.jpg",
+      "p_fire": 0.857438325881958
+    },
+    {
+      "file": "sun_set398.jpg",
+      "p_fire": 0.8572596311569214
+    },
+    {
+      "file": "u=3831043506,1687380209&fm=26&gp=0.jpg",
+      "p_fire": 0.8501712083816528
+    },
+    {
+      "file": "x5.jpg",
+      "p_fire": 0.8422368168830872
+    },
+    {
+      "file": "sun_set477.jpg",
+      "p_fire": 0.8323630094528198
+    },
+    {
+      "file": "sun_set22.jpg",
+      "p_fire": 0.8296221494674683
+    },
+    {
+      "file": "sun_set397.jpg",
+      "p_fire": 0.8286697864532471
+    },
+    {
+      "file": "sun_set540.jpg",
+      "p_fire": 0.8200793862342834
+    },
+    {
+      "file": "fire_cloud172.jpg",
+      "p_fire": 0.7928682565689087
+    },
+    {
+      "file": "fire_cloud241.jpg",
+      "p_fire": 0.7836589813232422
+    },
+    {
+      "file": "sun_set353.jpg",
+      "p_fire": 0.7743678689002991
+    },
+    {
+      "file": "fire_cloud186.jpg",
+      "p_fire": 0.7666912078857422
+    },
+    {
+      "file": "fire_cloud117.jpg",
+      "p_fire": 0.7587036490440369
+    },
+    {
+      "file": "fire_cloud201.jpg",
+      "p_fire": 0.757127046585083
+    },
+    {
+      "file": "fire_cloud286.jpg",
+      "p_fire": 0.7552775740623474
+    },
+    {
+      "file": "sun_set234.jpg",
+      "p_fire": 0.7548142671585083
+    },
+    {
+      "file": "shfksh.jpg",
+      "p_fire": 0.7543516159057617
+    },
+    {
+      "file": "4.jpg",
+      "p_fire": 0.7537945508956909
+    },
+    {
+      "file": "fire_cloud166.jpg",
+      "p_fire": 0.744673490524292
+    },
+    {
+      "file": "sun_set607.jpg",
+      "p_fire": 0.7368026971817017
+    },
+    {
+      "file": "fire_cloud250.jpg",
+      "p_fire": 0.7222374677658081
+    },
+    {
+      "file": "sun_set307.jpg",
+      "p_fire": 0.7142856121063232
+    },
+    {
+      "file": "\u9a6c\u8def\u4e0a\u7684\u706f\u5149_481.jpg",
+      "p_fire": 0.7070772647857666
+    },
+    {
+      "file": "fire_cloud159.jpg",
+      "p_fire": 0.7012225389480591
+    },
+    {
+      "file": "sun_rise17.jpg",
+      "p_fire": 0.6959271430969238
+    },
+    {
+      "file": "sun_set631.jpg",
+      "p_fire": 0.6813880801200867
+    },
+    {
+      "file": "kdfh.jpg",
+      "p_fire": 0.6797573566436768
+    },
+    {
+      "file": "sun_set244.jpg",
+      "p_fire": 0.6717443466186523
+    },
+    {
+      "file": "sun_set132.jpg",
+      "p_fire": 0.6695250868797302
+    },
+    {
+      "file": "sun_set606.jpg",
+      "p_fire": 0.6643712520599365
+    },
+    {
+      "file": "hkjfhg.jpg",
+      "p_fire": 0.6577926874160767
+    },
+    {
+      "file": "sun_set98.jpg",
+      "p_fire": 0.6538774967193604
+    },
+    {
+      "file": "sun_rise120.jpg",
+      "p_fire": 0.6502017974853516
+    },
+    {
+      "file": "sun_set12.jpg",
+      "p_fire": 0.6374807357788086
+    },
+    {
+      "file": "sun_set162.jpg",
+      "p_fire": 0.6339809894561768
+    },
+    {
+      "file": "sun_set330.jpg",
+      "p_fire": 0.6199639439582825
+    },
+    {
+      "file": "sun_set212.jpg",
+      "p_fire": 0.6167759895324707
+    },
+    {
+      "file": "\u83ab\u5c14\u9053\u560e\u539f\u59cb\u68ee\u6797_81.jpg",
+      "p_fire": 0.6154028177261353
+    },
+    {
+      "file": "sun_rise206.jpg",
+      "p_fire": 0.6065815091133118
+    },
+    {
+      "file": "61.jpg",
+      "p_fire": 0.6006673574447632
+    },
+    {
+      "file": "fire_cloud254.jpg",
+      "p_fire": 0.5924901366233826
+    },
+    {
+      "file": "fire_cloud113.jpg",
+      "p_fire": 0.5865211486816406
+    },
+    {
+      "file": "fire_cloud104.jpg",
+      "p_fire": 0.5813185572624207
+    },
+    {
+      "file": "sun_set197.jpg",
+      "p_fire": 0.5667761564254761
+    },
+    {
+      "file": "bbb.jpg",
+      "p_fire": 0.5667120218276978
+    },
+    {
+      "file": "sun_rise46.jpg",
+      "p_fire": 0.5652661323547363
+    },
+    {
+      "file": "fire_cloud202.jpg",
+      "p_fire": 0.549906849861145
+    },
+    {
+      "file": "5.jpg",
+      "p_fire": 0.533186674118042
+    },
+    {
+      "file": "fire_cloud173.jpg",
+      "p_fire": 0.5312151908874512
+    },
+    {
+      "file": "u=2273668896,137648546&fm=26&gp=0.jpg",
+      "p_fire": 0.5230602025985718
+    },
+    {
+      "file": "sun_rise271.jpg",
+      "p_fire": 0.5098136067390442
+    },
+    {
+      "file": "fire_cloud211.jpg",
+      "p_fire": 0.5004824995994568
+    }
+  ]
+}

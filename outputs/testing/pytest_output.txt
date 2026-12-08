@@ -1,0 +1,24 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\ASUS\Desktop\fire detection\ForestGuard-AI-lite\ForestGuard-AI
+plugins: anyio-4.2.0
+collected 43 items
+
+tests\test_app.py .........                                              [ 20%]
+tests\test_prediction.py .........                                       [ 41%]
+tests\test_preprocessing.py ............                                 [ 69%]
+tests\test_risk_assessment.py .............                              [100%]
+
+============================== warnings summary ===============================
+tests/test_app.py::test_detection_with_sample_image
+tests/test_prediction.py::test_single_image_prediction_is_valid[test_deepfire_fire_1.jpg]
+tests/test_prediction.py::test_single_image_prediction_is_valid[test_uavsffdb_nofire_1.png]
+tests/test_prediction.py::test_prediction_is_deterministic
+tests/test_prediction.py::test_prediction_is_deterministic
+tests/test_prediction.py::test_gradcam_output
+  C:\Users\ASUS\anaconda3\Lib\site-packages\keras\src\utils\python_utils.py:173: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+    value = float(value)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\ASUS\Desktop\fire detection\ForestGuard-AI-lite\ForestGuard-AI\outputs\testing\pytest_results.xml -
+================== 43 passed, 6 warnings in 80.93s (0:01:20) ==================

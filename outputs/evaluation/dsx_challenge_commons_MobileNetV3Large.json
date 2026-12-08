@@ -1,0 +1,80 @@
+{
+  "dataset": "DSX hard-negative challenge set (Zenodo 10.5281/zenodo.24358401, CC BY 4.0)",
+  "model": "models\\candidates\\MobileNetV3Large\\model.keras",
+  "architecture": "MobileNetV3Large",
+  "tag": "commons_MobileNetV3Large",
+  "metrics": {
+    "n": 500,
+    "accuracy": 0.912,
+    "precision_fire": 0.9478260869565217,
+    "recall_fire": 0.872,
+    "f1_fire": 0.9083333333333333,
+    "precision_macro": 0.9146537842190017,
+    "recall_macro": 0.9119999999999999,
+    "f1_macro": 0.9118589743589743,
+    "roc_auc": 0.971136,
+    "confusion_matrix": [
+      [
+        238,
+        12
+      ],
+      [
+        32,
+        218
+      ]
+    ],
+    "false_negatives_missed_fires": 32,
+    "false_positives_false_alarms": 12,
+    "classification_report": "              precision    recall  f1-score   support\n\n     No Fire     0.8815    0.9520    0.9154       250\n        Fire     0.9478    0.8720    0.9083       250\n\n    accuracy                         0.9120       500\n   macro avg     0.9147    0.9120    0.9119       500\nweighted avg     0.9147    0.9120    0.9119       500\n"
+  },
+  "false_alarms": [
+    {
+      "file": "u=2450415392,567744612&fm=26&gp=0.jpg",
+      "p_fire": 0.9702000021934509
+    },
+    {
+      "file": "sun_set505.jpg",
+      "p_fire": 0.965821385383606
+    },
+    {
+      "file": "sun_set652.jpg",
+      "p_fire": 0.964967668056488
+    },
+    {
+      "file": "sun_set218.jpg",
+      "p_fire": 0.9466449022293091
+    },
+    {
+      "file": "6465565.jpg",
+      "p_fire": 0.9457809329032898
+    },
+    {
+      "file": "sun_rise207.jpg",
+      "p_fire": 0.943636953830719
+    },
+    {
+      "file": "sun_set53.jpg",
+      "p_fire": 0.9221027493476868
+    },
+    {
+      "file": "fire_cloud286.jpg",
+      "p_fire": 0.7835513353347778
+    },
+    {
+      "file": "fire_cloud253.jpg",
+      "p_fire": 0.6679838299751282
+    },
+    {
+      "file": "sun_rise106.jpg",
+      "p_fire": 0.6422193050384521
+    },
+    {
+      "file": "u=3831043506,1687380209&fm=26&gp=0.jpg",
+      "p_fire": 0.5947260856628418
+    },
+    {
+      "file": "u=4028631244,3142640584&fm=26&gp=0.jpg",
+      "p_fire": 0.5388898849487305
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "dataset": "DSX hard-negative challenge set (Zenodo 10.5281/zenodo.24358401, CC BY 4.0)",
+  "model": "C:\\Users\\ASUS\\Desktop\\fire detection\\ForestGuard-AI-lite\\ForestGuard-AI\\models\\best_forest_fire_model.keras",
+  "architecture": "MobileNetV3Large",
+  "tag": "best",
+  "metrics": {
+    "n": 500,
+    "accuracy": 0.908,
+    "precision_fire": 0.9112903225806451,
+    "recall_fire": 0.904,
+    "f1_fire": 0.9076305220883534,
+    "precision_macro": 0.908026113671275,
+    "recall_macro": 0.908,
+    "f1_macro": 0.9079985279764475,
+    "roc_auc": 0.9699040000000001,
+    "confusion_matrix": [
+      [
+        228,
+        22
+      ],
+      [
+        24,
+        226
+      ]
+    ],
+    "false_negatives_missed_fires": 24,
+    "false_positives_false_alarms": 22,
+    "classification_report": "              precision    recall  f1-score   support\n\n     No Fire     0.9048    0.9120    0.9084       250\n        Fire     0.9113    0.9040    0.9076       250\n\n    accuracy                         0.9080       500\n   macro avg     0.9080    0.9080    0.9080       500\nweighted avg     0.9080    0.9080    0.9080       500\n"
+  },
+  "false_alarms": [
+    {
+      "file": "u=2450415392,567744612&fm=26&gp=0.jpg",
+      "p_fire": 0.9978482723236084
+    },
+    {
+      "file": "sun_set505.jpg",
+      "p_fire": 0.996131420135498
+    },
+    {
+      "file": "sun_set218.jpg",
+      "p_fire": 0.9954749941825867
+    },
+    {
+      "file": "6465565.jpg",
+      "p_fire": 0.989627480506897
+    },
+    {
+      "file": "sun_set652.jpg",
+      "p_fire": 0.9879348278045654
+    },
+    {
+      "file": "sun_rise207.jpg",
+      "p_fire": 0.9863891005516052
+    },
+    {
+      "file": "sun_set53.jpg",
+      "p_fire": 0.9784595370292664
+    },
+    {
+      "file": "u=4028631244,3142640584&fm=26&gp=0.jpg",
+      "p_fire": 0.9781961441040039
+    },
+    {
+      "file": "u=3831043506,1687380209&fm=26&gp=0.jpg",
+      "p_fire": 0.9648594856262207
+    },
+    {
+      "file": "\u9a6c\u8def\u4e0a\u7684\u706f\u5149_192.jpg",
+      "p_fire": 0.9471432566642761
+    },
+    {
+      "file": "\u9a6c\u8def\u4e0a\u7684\u706f\u5149_517.jpg",
+      "p_fire": 0.9155631065368652
+    },
+    {
+      "file": "12121.jpg",
+      "p_fire": 0.8737165927886963
+    },
+    {
+      "file": "sun_rise106.jpg",
+      "p_fire": 0.8594689965248108
+    },
+    {
+      "file": "fire_cloud253.jpg",
+      "p_fire": 0.8451144695281982
+    },
+    {
+      "file": "\u9a6c\u8def\u4e0a\u7684\u706f\u5149_24.jpg",
+      "p_fire": 0.8342758417129517
+    },
+    {
+      "file": "u=2427229972,3538963960&fm=26&gp=0.jpg",
+      "p_fire": 0.7885616421699524
+    },
+    {
+      "file": "fire_cloud286.jpg",
+      "p_fire": 0.7754472494125366
+    },
+    {
+      "file": "sun_set211.jpg",
+      "p_fire": 0.6135477423667908
+    },
+    {
+      "file": "x5.jpg",
+      "p_fire": 0.6105854511260986
+    },
+    {
+      "file": "sun_set48.jpg",
+      "p_fire": 0.5729816555976868
+    },
+    {
+      "file": "fire_cloud204.jpg",
+      "p_fire": 0.5681025981903076
+    },
+    {
+      "file": "u=2959483651,2777766395&fm=26&gp=0.jpg",
+      "p_fire": 0.5461643934249878
+    }
+  ]
+}

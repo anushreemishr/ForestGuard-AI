@@ -1,0 +1,84 @@
+{
+  "dataset": "DSX hard-negative challenge set (Zenodo 10.5281/zenodo.24358401, CC BY 4.0)",
+  "model": "models\\candidates\\MobileNetV3Large\\model.keras",
+  "architecture": "MobileNetV3Large",
+  "tag": "hardneg_MobileNetV3Large",
+  "metrics": {
+    "n": 500,
+    "accuracy": 0.912,
+    "precision_fire": 0.9439655172413793,
+    "recall_fire": 0.876,
+    "f1_fire": 0.9087136929460581,
+    "precision_macro": 0.9141469377251673,
+    "recall_macro": 0.9119999999999999,
+    "f1_macro": 0.9118858040019866,
+    "roc_auc": 0.96032,
+    "confusion_matrix": [
+      [
+        237,
+        13
+      ],
+      [
+        31,
+        219
+      ]
+    ],
+    "false_negatives_missed_fires": 31,
+    "false_positives_false_alarms": 13,
+    "classification_report": "              precision    recall  f1-score   support\n\n     No Fire     0.8843    0.9480    0.9151       250\n        Fire     0.9440    0.8760    0.9087       250\n\n    accuracy                         0.9120       500\n   macro avg     0.9141    0.9120    0.9119       500\nweighted avg     0.9141    0.9120    0.9119       500\n"
+  },
+  "false_alarms": [
+    {
+      "file": "sun_set505.jpg",
+      "p_fire": 0.9889996647834778
+    },
+    {
+      "file": "u=2450415392,567744612&fm=26&gp=0.jpg",
+      "p_fire": 0.9829484224319458
+    },
+    {
+      "file": "6465565.jpg",
+      "p_fire": 0.9667166471481323
+    },
+    {
+      "file": "sun_rise207.jpg",
+      "p_fire": 0.962257444858551
+    },
+    {
+      "file": "sun_set53.jpg",
+      "p_fire": 0.954932451248169
+    },
+    {
+      "file": "sun_set652.jpg",
+      "p_fire": 0.9411931037902832
+    },
+    {
+      "file": "sun_set218.jpg",
+      "p_fire": 0.9151172637939453
+    },
+    {
+      "file": "sun_rise106.jpg",
+      "p_fire": 0.8989242911338806
+    },
+    {
+      "file": "fire_cloud286.jpg",
+      "p_fire": 0.8007037043571472
+    },
+    {
+      "file": "fire_cloud253.jpg",
+      "p_fire": 0.7142462730407715
+    },
+    {
+      "file": "sun_set48.jpg",
+      "p_fire": 0.6778665781021118
+    },
+    {
+      "file": "u=4028631244,3142640584&fm=26&gp=0.jpg",
+      "p_fire": 0.5244566202163696
+    },
+    {
+      "file": "u=3831043506,1687380209&fm=26&gp=0.jpg",
+      "p_fire": 0.5078108310699463
+    }
+  ]
+}

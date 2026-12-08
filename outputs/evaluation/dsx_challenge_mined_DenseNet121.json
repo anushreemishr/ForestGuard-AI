@@ -1,0 +1,88 @@
+{
+  "dataset": "DSX hard-negative challenge set (Zenodo 10.5281/zenodo.24358401, CC BY 4.0)",
+  "model": "models\\candidates\\DenseNet121\\model.keras",
+  "architecture": "DenseNet121",
+  "tag": "hardneg_DenseNet121",
+  "metrics": {
+    "n": 500,
+    "accuracy": 0.86,
+    "precision_fire": 0.9326923076923077,
+    "recall_fire": 0.776,
+    "f1_fire": 0.8471615720524017,
+    "precision_macro": 0.8704557428872497,
+    "recall_macro": 0.86,
+    "f1_macro": 0.8590051402697433,
+    "roc_auc": 0.952496,
+    "confusion_matrix": [
+      [
+        236,
+        14
+      ],
+      [
+        56,
+        194
+      ]
+    ],
+    "false_negatives_missed_fires": 56,
+    "false_positives_false_alarms": 14,
+    "classification_report": "              precision    recall  f1-score   support\n\n     No Fire     0.8082    0.9440    0.8708       250\n        Fire     0.9327    0.7760    0.8472       250\n\n    accuracy                         0.8600       500\n   macro avg     0.8705    0.8600    0.8590       500\nweighted avg     0.8705    0.8600    0.8590       500\n"
+  },
+  "false_alarms": [
+    {
+      "file": "u=4028631244,3142640584&fm=26&gp=0.jpg",
+      "p_fire": 0.9071221351623535
+    },
+    {
+      "file": "u=2450415392,567744612&fm=26&gp=0.jpg",
+      "p_fire": 0.8944898843765259
+    },
+    {
+      "file": "sun_rise67.jpg",
+      "p_fire": 0.8786160945892334
+    },
+    {
+      "file": "\u9a6c\u8def\u4e0a\u7684\u706f\u5149_41.jpg",
+      "p_fire": 0.8726415634155273
+    },
+    {
+      "file": "fire_cloud219.jpg",
+      "p_fire": 0.8454599380493164
+    },
+    {
+      "file": "kfhk.jpg",
+      "p_fire": 0.8224972486495972
+    },
+    {
+      "file": "sun_set99.jpg",
+      "p_fire": 0.8053514957427979
+    },
+    {
+      "file": "\u9a6c\u8def\u4e0a\u7684\u706f\u5149_517.jpg",
+      "p_fire": 0.7380843162536621
+    },
+    {
+      "file": "sun_set505.jpg",
+      "p_fire": 0.728463888168335
+    },
+    {
+      "file": "u=3831043506,1687380209&fm=26&gp=0.jpg",
+      "p_fire": 0.7114177942276001
+    },
+    {
+      "file": "sun_rise207.jpg",
+      "p_fire": 0.679316520690918
+    },
+    {
+      "file": "sun_set53.jpg",
+      "p_fire": 0.6534427404403687
+    },
+    {
+      "file": "sun_set652.jpg",
+      "p_fire": 0.6196407079696655
+    },
+    {
+      "file": "fire_cloud229.jpg",
+      "p_fire": 0.6143596172332764
+    }
+  ]
+}

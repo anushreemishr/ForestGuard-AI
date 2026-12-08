@@ -1,0 +1,38 @@
+{
+  "model_used_for_mining": "MobileNetV3Large",
+  "mine_threshold": 0.2,
+  "unused_nofire_scored": 12668,
+  "mined_nofire": 825,
+  "mined_nofire_called_fire_at_0.5": 475,
+  "added_fire": 825,
+  "corrupted": 0,
+  "removed_overlap_with_DSX": 32,
+  "removed_overlap_with_existing_images": 130,
+  "added": 1483,
+  "added_by_split_and_label": {
+    "test_no_fire": 111,
+    "test_fire": 101,
+    "train_no_fire": 557,
+    "train_fire": 502,
+    "val_no_fire": 112,
+    "val_fire": 100
+  },
+  "mined_categories": {
+    "other": 450,
+    "nofire": 121,
+    "MAREDUMILLI  FOREST AREA": 29,
+    "建筑物": 19,
+    "forests of Costa Rica": 18,
+    "大兴安岭原始森林": 17,
+    "张家界国家森林": 14,
+    "俄罗斯大森林": 11,
+    "飘舞的红旗": 11,
+    "大兴安岭树木": 8,
+    "怀波阿森林": 8,
+    "number": 7,
+    "马路上的灯光": 7,
+    "东北林区": 6,
+    "小兴安岭大林区": 5
+  },
+  "total_images_now": 9853
+}
